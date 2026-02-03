@@ -1,0 +1,53 @@
+2026/01/25-22:47:58.983 2fbc Reusing MANIFEST D:\apps\appointment-booking-ai\whatsapp_session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/01/25-22:47:58.984 2fbc Recovering log #4079
+2026/01/25-22:47:59.024 2fbc Reusing old log D:\apps\appointment-booking-ai\whatsapp_session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/004079.log 
+2026/01/25-22:48:00.259 4fc8 Level-0 table #4092: started
+2026/01/25-22:48:00.288 4fc8 Level-0 table #4092: 1171980 bytes OK
+2026/01/25-22:48:00.290 4fc8 Delete type=0 #4079
+2026/01/25-22:48:01.141 3a78 Compacting 1@1 + 9@2 files
+2026/01/25-22:48:01.215 3a78 Generated table #4093@1: 86598 keys, 2237258 bytes
+2026/01/25-22:48:01.276 3a78 Generated table #4094@1: 88352 keys, 2316311 bytes
+2026/01/25-22:48:01.341 3a78 Generated table #4095@1: 39340 keys, 2317370 bytes
+2026/01/25-22:48:01.384 3a78 Generated table #4096@1: 17072 keys, 2170008 bytes
+2026/01/25-22:48:01.415 3a78 Generated table #4097@1: 2313 keys, 2151265 bytes
+2026/01/25-22:48:01.474 3a78 Generated table #4098@1: 18914 keys, 2220883 bytes
+2026/01/25-22:48:01.529 3a78 Generated table #4099@1: 27301 keys, 2213685 bytes
+2026/01/25-22:48:01.591 3a78 Generated table #4100@1: 72048 keys, 2217294 bytes
+2026/01/25-22:48:01.608 3a78 Generated table #4101@1: 19001 keys, 600335 bytes
+2026/01/25-22:48:01.608 3a78 Compacted 1@1 + 9@2 files => 18444409 bytes
+2026/01/25-22:48:01.609 3a78 compacted to: files[ 0 0 9 0 0 0 0 ]
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4081
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4082
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4083
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4084
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4085
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4086
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4087
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4088
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4089
+2026/01/25-22:48:01.610 3a78 Delete type=2 #4092
+2026/01/25-22:49:07.497 3a78 Level-0 table #4103: started
+2026/01/25-22:49:07.527 3a78 Level-0 table #4103: 1177565 bytes OK
+2026/01/25-22:49:07.528 3a78 Delete type=0 #4091
+2026/01/25-22:49:07.705 4fc8 Compacting 1@1 + 9@2 files
+2026/01/25-22:49:07.803 4fc8 Generated table #4104@1: 86761 keys, 2237005 bytes
+2026/01/25-22:49:07.873 4fc8 Generated table #4105@1: 92991 keys, 2291062 bytes
+2026/01/25-22:49:07.936 4fc8 Generated table #4106@1: 35961 keys, 2347170 bytes
+2026/01/25-22:49:07.981 4fc8 Generated table #4107@1: 20423 keys, 2173981 bytes
+2026/01/25-22:49:08.010 4fc8 Generated table #4108@1: 2199 keys, 2152528 bytes
+2026/01/25-22:49:08.068 4fc8 Generated table #4109@1: 17633 keys, 2213553 bytes
+2026/01/25-22:49:08.129 4fc8 Generated table #4110@1: 28303 keys, 2221747 bytes
+2026/01/25-22:49:08.186 4fc8 Generated table #4111@1: 66481 keys, 2211318 bytes
+2026/01/25-22:49:08.209 4fc8 Generated table #4112@1: 25741 keys, 751917 bytes
+2026/01/25-22:49:08.209 4fc8 Compacted 1@1 + 9@2 files => 18600281 bytes
+2026/01/25-22:49:08.210 4fc8 compacted to: files[ 0 0 9 0 0 0 0 ]
+2026/01/25-22:49:08.210 4fc8 Delete type=2 #4093
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4094
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4095
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4096
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4097
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4098
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4099
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4100
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4101
+2026/01/25-22:49:08.211 4fc8 Delete type=2 #4103

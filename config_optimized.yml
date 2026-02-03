@@ -1,0 +1,255 @@
+version: "3.1"
+
+# Optimized Rasa NLU Configuration for Hospital Appointments
+# Supports English and Indian English with medical domain specialization
+language: en
+
+pipeline:
+  # Enhanced tokenization with Indian language support
+  - name: WhitespaceTokenizer
+    case_sensitive: false
+    intent_tokenization_flag: false
+    intent_split_symbol: "_"
+    token_pattern: null
+    
+  # Regex patterns for medical entities with Indian variations
+  - name: RegexFeaturizer
+    case_sensitive: false
+    use_lookup_tables: true
+    use_regexes: true
+    use_word_boundaries: true
+    
+  # Enhanced lexical features optimized for medical terminology
+  - name: LexicalSyntacticFeaturizer
+    features: [
+      ["low", "title", "upper"],
+      ["BOS", "EOS", "low", "upper", "title", "digit"],
+      ["low", "title", "upper"],
+      ["pos", "pos2"]
+    ]
+    
+  # Character-level n-grams for handling typos and transliterations
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+    max_features: 12000
+    lowercase: true
+    OOV_token: "_OOV_"
+    OOV_words: []
+    use_shared_vocab: false
+    additional_vocabulary_size:
+      text: 1000
+      response: 1000
+      action_text: 1000
+    
+  # Word-level features with medical domain optimization
+  - name: CountVectorsFeaturizer
+    analyzer: word
+    min_ngram: 1
+    max_ngram: 3
+    max_features: 18000
+    lowercase: true
+    OOV_token: "_OOV_"
+    use_shared_vocab: false
+    additional_vocabulary_size:
+      text: 2000
+      response: 1000
+      action_text: 1000
+    
+  # SpaCy NLP with enhanced medical model
+  - name: SpacyNLP
+    model: "en_core_web_md"
+    case_sensitive: false
+    
+  # SpaCy tokenizer with medical term handling
+  - name: SpacyTokenizer
+    intent_tokenization_flag: false
+    intent_split_symbol: "_"
+    token_pattern: null
+    
+  # SpaCy featurizer for semantic understanding
+  - name: SpacyFeaturizer
+    pooling: mean
+    
+  # Multilingual BERT for cross-lingual understanding
+  - name: LanguageModelFeaturizer
+    model_name: "bert"
+    model_weights: "rasa/LaBSE"  # Language-agnostic BERT Sentence Embeddings
+    cache_dir: null
+    
+  # DIET classifier with medical domain optimization
+  - name: DIETClassifier
+    # Training parameters
+    epochs: 250
+    batch_size: [64, 256]
+    batch_strategy: balanced
+    eval_file: null
+    random_seed: 1
+    learning_rate: 0.001
+    
+    # Model architecture
+    hidden_layers_sizes:
+      text: [512, 256]
+      label: [256, 128]
+    dense_dimension:
+      text: 512
+      label: 256
+    concat_dimension:
+      text: 512
+      label: 256
+    number_of_transformer_layers: 3
+    transformer_size: 256
+    
+    # Attention mechanisms
+    use_key_relative_attention: true
+    use_value_relative_attention: true
+    max_relative_position: 5
+    
+    # Similarity and confidence
+    constrain_similarities: true
+    model_confidence: linear_norm
+    loss_type: cross_entropy
+    similarity_type: auto
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    
+    # BERT integration
+    use_masked_language_model: true
+    
+    # Regularization
+    drop_rate: 0.1
+    drop_rate_attention: 0.0
+    connection_density: 0.2
+    regularization_constant: 0.002
+    weight_sparsity: 0.8
+    negative_margin_scale: 0.8
+    scale_loss: false
+    
+    # Entity extraction optimization
+    entity_recognition: true
+    intent_classification: true
+    use_sparse_input_dropout: true
+    use_dense_input_dropout: true
+    
+    # Medical domain specific
+    BILOU_flag: true
+    
+  # Enhanced entity synonym mapping for medical terms
+  - name: EntitySynonymMapper
+    
+  # Response selector optimized for medical FAQs
+  - name: ResponseSelector
+    epochs: 120
+    constrain_similarities: true
+    model_confidence: linear_norm
+    loss_type: cross_entropy
+    similarity_type: auto
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    use_masked_language_model: true
+    number_of_transformer_layers: 2
+    transformer_size: 256
+    batch_size: [64, 256]
+    batch_strategy: balanced
+    random_seed: 1
+    learning_rate: 0.001
+    drop_rate: 0.1
+    regularization_constant: 0.001
+    
+  # Fallback classifier with medical domain thresholds
+  - name: FallbackClassifier
+    threshold: 0.45  # Higher threshold for medical accuracy
+    ambiguity_threshold: 0.12  # Lower ambiguity tolerance
+
+# Core policies optimized for medical appointment dialogues
+policies:
+  # Augmented memoization for medical conversation patterns
+  - name: AugmentedMemoizationPolicy
+    max_history: 6
+    
+  # Rule policy with medical domain constraints
+  - name: RulePolicy
+    core_fallback_threshold: 0.45
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: true
+    restrict_rules: true
+    check_for_contradictions: true
+    
+  # UnexpecTED intent policy for medical queries
+  - name: UnexpecTEDIntentPolicy
+    max_history: 6
+    epochs: 120
+    constrain_similarities: true
+    model_confidence: linear_norm
+    loss_type: cross_entropy
+    similarity_type: auto
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    use_masked_language_model: true
+    number_of_transformer_layers: 2
+    transformer_size: 256
+    batch_size: [64, 256]
+    batch_strategy: balanced
+    random_seed: 1
+    learning_rate: 0.001
+    drop_rate: 0.1
+    regularization_constant: 0.001
+    
+  # TED policy optimized for appointment booking flows
+  - name: TEDPolicy
+    max_history: 6
+    epochs: 180
+    constrain_similarities: true
+    model_confidence: linear_norm
+    loss_type: cross_entropy
+    similarity_type: auto
+    ranking_length: 10
+    maximum_positive_similarity: 0.8
+    maximum_negative_similarity: -0.4
+    use_masked_language_model: true
+    number_of_transformer_layers: 3
+    transformer_size: 256
+    use_key_relative_attention: true
+    use_value_relative_attention: true
+    max_relative_position: 5
+    batch_size: [64, 256]
+    batch_strategy: balanced
+    eval_file: null
+    random_seed: 1
+    learning_rate: 0.001
+    drop_rate: 0.1
+    drop_rate_attention: 0.0
+    connection_density: 0.25
+    hidden_layers_sizes:
+      text: [512, 256, 128]
+      label: [256, 128, 64]
+    dense_dimension:
+      text: 512
+      label: 256
+    concat_dimension:
+      text: 512
+      label: 256
+    regularization_constant: 0.002
+    weight_sparsity: 0.8
+    negative_margin_scale: 0.8
+    scale_loss: false
+    use_gpu: true
+    
+    # Medical appointment specific optimizations
+    featurize_select_last: false
+    use_text_as_feature_extractor: true
+    use_action_as_feature_extractor: true
+    use_label_as_feature_extractor: true
+
+# Assistant configuration
+assistant_id: hospital_appointment_bot_indian_english
+
+# Recipe for medical domain
+recipe: default.v1
+
+# Additional configuration for Indian English support
+version: "3.1"

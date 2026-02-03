@@ -1,0 +1,366 @@
+# Hospital Appointment Booking - Business Rules Configuration
+# This file contains configurable parameters for the business rule engine
+
+# =============================================================================
+# SYSTEM CONFIGURATION
+# =============================================================================
+system:
+  name: "City Hospital Appointment System"
+  version: "1.0.0"
+  timezone: "Asia/Kolkata"
+  
+# =============================================================================
+# HOSPITAL OPERATING HOURS
+# =============================================================================
+hospital_hours:
+  weekday:
+    open_time: "08:00"
+    close_time: "20:00"
+    lunch_break:
+      start: "13:00"
+      end: "14:00"
+  
+  weekend:
+    open_time: "09:00"
+    close_time: "17:00"
+    lunch_break:
+      start: "13:00"
+      end: "14:00"
+  
+  holidays:
+    - "2024-01-26"  # Republic Day
+    - "2024-08-15"  # Independence Day
+    - "2024-10-02"  # Gandhi Jayanti
+    - "2024-12-25"  # Christmas
+  
+  emergency_hours: "24/7"  # Always available
+
+# =============================================================================
+# DOCTOR AVAILABILITY RULES
+# =============================================================================
+doctor_availability:
+  max_appointments_per_day:
+    general_physician: 25
+    specialist: 20
+    senior_consultant: 15
+    emergency_doctor: 30
+  
+  consultation_duration:
+    routine: 30  # minutes
+    follow_up: 20  # minutes
+    new_patient: 45  # minutes
+    emergency: 60  # minutes
+  
+  buffer_time:
+    between_appointments: 15  # minutes
+    before_break: 10  # minutes
+    after_break: 10  # minutes
+    emergency_buffer: 30  # minutes
+  
+  overtime_limits:
+    max_overtime_hours_per_day: 4
+    max_overtime_days_per_week: 3
+    emergency_override: true
+
+# =============================================================================
+# APPOINTMENT BOOKING RULES
+# =============================================================================
+booking_rules:
+  advance_booking:
+    max_days_in_advance: 30
+    min_hours_in_advance: 2
+    specialist_max_days: 45
+    emergency_immediate: true
+  
+  patient_limits:
+    max_appointments_per_day: 3
+    max_appointments_per_month: 10
+    max_concurrent_appointments: 1
+    cooling_period_hours: 2  # between appointments
+  
+  cancellation_policy:
+    free_cancellation_hours: 24
+    partial_fee_cancellation_hours: 2
+    no_refund_cancellation_hours: 0
+    emergency_cancellation_free: true
+  
+  no_show_management:
+    max_no_show_rate: 30  # percentage
+    penalty_after_no_shows: 3
+    blacklist_after_no_shows: 5
+    rehabilitation_period_days: 90
+
+# =============================================================================
+# EMERGENCY SLOT MANAGEMENT
+# =============================================================================
+emergency_slots:
+  reservation_percentage: 20  # 20% of total slots
+  release_threshold_hours: 4  # Release unused emergency slots
+  escalation_levels:
+    - level: "ROUTINE"
+      priority: 4
+      override_required: false
+    - level: "URGENT"
+      priority: 2
+      override_required: true
+    - level: "EMERGENCY"
+      priority: 1
+      override_required: false
+    - level: "CRITICAL"
+      priority: 0
+      override_required: false
+  
+  emergency_doctors:
+    minimum_on_call: 2
+    specialties_required:
+      - "emergency_medicine"
+      - "general_physician"
+    backup_call_threshold: 5  # minutes
+
+# =============================================================================
+# DEPARTMENT SPECIFIC RULES
+# =============================================================================
+departments:
+  cardiology:
+    operating_hours:
+      start: "08:00"
+      end: "18:00"
+    emergency_coverage: true
+    max_daily_appointments: 50
+    specialist_required: true
+    equipment_booking_required: true
+  
+  orthopedics:
+    operating_hours:
+      start: "09:00"
+      end: "17:00"
+    emergency_coverage: true
+    max_daily_appointments: 40
+    specialist_required: true
+    surgery_slots_reserved: 10
+  
+  pediatrics:
+    operating_hours:
+      start: "08:00"
+      end: "19:00"
+    emergency_coverage: true
+    max_daily_appointments: 60
+    age_restrictions:
+      min_age: 0
+      max_age: 18
+    vaccination_slots: 15
+  
+  emergency:
+    operating_hours: "24/7"
+    emergency_coverage: true
+    max_daily_appointments: 100
+    triage_required: true
+    immediate_attention_threshold: 5  # minutes
+
+# =============================================================================
+# SLOT CONFLICT MANAGEMENT
+# =============================================================================
+slot_management:
+  conflict_resolution:
+    double_booking_prevention: true
+    buffer_time_enforcement: true
+    emergency_override_allowed: true
+    supervisor_approval_required: true
+  
+  reservation_timeout:
+    standard_booking: 10  # minutes
+    emergency_booking: 5  # minutes
+    payment_processing: 15  # minutes
+  
+  overbooking:
+    allowed: false
+    emergency_only: true
+    max_overbook_percentage: 5
+    notification_required: true
+
+# =============================================================================
+# PATIENT VALIDATION RULES
+# =============================================================================
+patient_validation:
+  required_fields:
+    - "name"
+    - "phone"
+    - "age"
+  
+  phone_validation:
+    format: "^[6-9]\\d{9}$"  # Indian mobile number format
+    verification_required: true
+    otp_timeout: 300  # seconds
+  
+  age_restrictions:
+    min_age: 0
+    max_age: 120
+    pediatric_threshold: 18
+    geriatric_threshold: 65
+  
+  medical_history:
+    required_for_specialists: true
+    allergy_information: true
+    current_medications: true
+    previous_surgeries: false
+
+# =============================================================================
+# NOTIFICATION RULES
+# =============================================================================
+notifications:
+  appointment_reminders:
+    - timing: "24_hours_before"
+      method: ["sms", "whatsapp"]
+      template: "appointment_reminder_24h"
+    - timing: "1_hour_before"
+      method: ["sms", "whatsapp"]
+      template: "appointment_reminder_1h"
+    - timing: "15_minutes_before"
+      method: ["whatsapp"]
+      template: "appointment_reminder_15m"
+  
+  cancellation_notifications:
+    patient_notification: true
+    doctor_notification: true
+    admin_notification: true
+    refund_processing: true
+  
+  emergency_notifications:
+    doctor_immediate: true
+    department_head: true
+    admin_staff: true
+    security_if_critical: true
+
+# =============================================================================
+# SYSTEM PERFORMANCE RULES
+# =============================================================================
+performance:
+  concurrent_bookings:
+    max_simultaneous: 100
+    queue_threshold: 50
+    timeout_seconds: 30
+  
+  database_limits:
+    max_connections: 50
+    query_timeout: 10  # seconds
+    transaction_timeout: 30  # seconds
+  
+  api_rate_limits:
+    requests_per_minute: 60
+    requests_per_hour: 1000
+    burst_allowance: 10
+
+# =============================================================================
+# AUDIT AND COMPLIANCE
+# =============================================================================
+audit:
+  logging:
+    level: "INFO"
+    retention_days: 365
+    sensitive_data_masking: true
+  
+  compliance:
+    hipaa_compliance: true
+    data_encryption: true
+    access_logging: true
+    audit_trail: true
+  
+  reporting:
+    daily_summary: true
+    weekly_analytics: true
+    monthly_compliance_report: true
+    incident_reporting: true
+
+# =============================================================================
+# INTEGRATION SETTINGS
+# =============================================================================
+integrations:
+  hospital_management_system:
+    enabled: true
+    sync_interval: 300  # seconds
+    real_time_updates: true
+  
+  payment_gateway:
+    enabled: true
+    timeout: 30  # seconds
+    retry_attempts: 3
+  
+  sms_service:
+    enabled: true
+    provider: "twilio"
+    rate_limit: 100  # per hour
+  
+  whatsapp_business:
+    enabled: true
+    rate_limit: 1000  # per day
+    template_approval_required: true
+
+# =============================================================================
+# BUSINESS INTELLIGENCE
+# =============================================================================
+analytics:
+  metrics_collection:
+    booking_success_rate: true
+    patient_satisfaction: true
+    doctor_utilization: true
+    no_show_rates: true
+    cancellation_rates: true
+  
+  reporting_schedule:
+    real_time_dashboard: true
+    hourly_updates: true
+    daily_reports: true
+    weekly_summaries: true
+    monthly_analytics: true
+  
+  alerts:
+    high_cancellation_rate: 25  # percentage
+    low_booking_rate: 60  # percentage
+    system_performance_degradation: true
+    emergency_slot_exhaustion: true
+
+# =============================================================================
+# SEASONAL AND SPECIAL RULES
+# =============================================================================
+seasonal_rules:
+  flu_season:
+    months: [11, 12, 1, 2, 3]  # Nov-Mar
+    increased_capacity: 20  # percentage
+    priority_symptoms: ["fever", "cough", "cold"]
+  
+  summer_schedule:
+    months: [4, 5, 6]  # Apr-Jun
+    modified_hours:
+      start: "07:00"
+      end: "19:00"
+    heat_related_priority: true
+  
+  festival_periods:
+    - name: "Diwali Week"
+      dates: ["2024-10-28", "2024-11-03"]
+      reduced_capacity: 30
+      emergency_only: false
+    - name: "Holi"
+      dates: ["2024-03-25"]
+      emergency_only: true
+
+# =============================================================================
+# QUALITY ASSURANCE
+# =============================================================================
+quality_assurance:
+  rule_validation:
+    automated_testing: true
+    regression_testing: true
+    performance_testing: true
+  
+  monitoring:
+    rule_execution_time: true
+    success_rates: true
+    error_rates: true
+    user_satisfaction: true
+  
+  continuous_improvement:
+    a_b_testing: true
+    feedback_collection: true
+    rule_optimization: true
+    machine_learning_insights: true

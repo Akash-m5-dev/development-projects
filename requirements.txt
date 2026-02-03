@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+aiohttp
+python-multipart
+selenium
+webdriver-manager
+sqlalchemy
+httpx
+requests
+apscheduler

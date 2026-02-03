@@ -1,0 +1,302 @@
+{
+	"info": {
+		"_postman_id": "hospital-appointment-system",
+		"name": "Hospital Appointment System API",
+		"description": "Complete API collection for testing the Hospital Appointment Booking System with WhatsApp integration and automated reminders.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "patient_phone",
+			"value": "+1-555-1001",
+			"type": "string"
+		},
+		{
+			"key": "test_message",
+			"value": "I want to book an appointment",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "System Health & Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "System Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/status",
+							"host": ["{{base_url}}"],
+							"path": ["status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Root Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": ["{{base_url}}"],
+							"path": [""]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WhatsApp Integration",
+			"item": [
+				{
+					"name": "Send WhatsApp Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"Hello! Your appointment is confirmed for tomorrow at 2 PM with Dr. Smith. Please arrive 15 minutes early.\",\n  \"success\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/send",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "send"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Process Incoming Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"{{test_message}}\",\n  \"timestamp\": \"2024-01-11T10:30:00Z\",\n  \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/process",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "process"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Pending Messages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/messages",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "messages"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "WhatsApp Webhook (Receive)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"object\": \"whatsapp_business_account\",\n  \"entry\": [\n    {\n      \"id\": \"WHATSAPP_BUSINESS_ACCOUNT_ID\",\n      \"changes\": [\n        {\n          \"value\": {\n            \"messaging_product\": \"whatsapp\",\n            \"metadata\": {\n              \"display_phone_number\": \"15550123456\",\n              \"phone_number_id\": \"PHONE_NUMBER_ID\"\n            },\n            \"messages\": [\n              {\n                \"from\": \"{{patient_phone}}\",\n                \"id\": \"wamid.ID\",\n                \"timestamp\": \"1234567890\",\n                \"text\": {\n                  \"body\": \"I need to book an appointment\"\n                },\n                \"type\": \"text\"\n              }\n            ]\n          },\n          \"field\": \"messages\"\n        }\n      ]\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/webhook",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "webhook"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Webhook",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=hospital_bot_token_123&hub.challenge=12345",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "webhook"],
+							"query": [
+								{
+									"key": "hub.mode",
+									"value": "subscribe"
+								},
+								{
+									"key": "hub.verify_token",
+									"value": "hospital_bot_token_123"
+								},
+								{
+									"key": "hub.challenge",
+									"value": "12345"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test Message Scenarios",
+			"item": [
+				{
+					"name": "Book Appointment Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"I want to book an appointment with Dr. Smith for tomorrow at 2 PM\",\n  \"timestamp\": \"2024-01-11T10:30:00Z\",\n  \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/process",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "process"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Appointment Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"I need to cancel my appointment for tomorrow\",\n  \"timestamp\": \"2024-01-11T10:30:00Z\",\n  \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/process",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "process"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reschedule Appointment Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"Can I reschedule my appointment to next week?\",\n  \"timestamp\": \"2024-01-11T10:30:00Z\",\n  \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/process",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "process"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "General Inquiry",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"What are your hospital hours?\",\n  \"timestamp\": \"2024-01-11T10:30:00Z\",\n  \"message_type\": \"text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/process",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "process"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reminder System Testing",
+			"item": [
+				{
+					"name": "Send Appointment Reminder",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"phone\": \"{{patient_phone}}\",\n  \"message\": \"🏥 APPOINTMENT REMINDER\\n\\nHello John!\\n\\nYou have an upcoming appointment:\\n\\n📅 Date: January 12, 2024\\n🕐 Time: 02:00 PM\\n👨‍⚕️ Doctor: Dr. John Smith\\n🏥 Clinic: City General Hospital\\n📍 Address: 123 Main Street, Downtown\\n\\nPlease arrive 15 minutes early for check-in.\\n\\nTo reschedule or cancel, please call us at +1-555-0123\\n\\nThank you!\",\n  \"success\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/whatsapp/send",
+							"host": ["{{base_url}}"],
+							"path": ["api", "whatsapp", "send"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

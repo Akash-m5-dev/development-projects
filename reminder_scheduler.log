@@ -1,0 +1,488 @@
+2026-01-11 22:03:33,441 - __main__ - INFO - Initializing Simple Appointment Reminder Scheduler...
+2026-01-11 22:03:33,447 - __main__ - INFO - Starting Simple Appointment Reminder Scheduler...
+2026-01-11 22:03:33,447 - __main__ - INFO - NOTE: WhatsApp integration disabled due to Chrome issues
+2026-01-11 22:03:33,448 - __main__ - INFO - Reminders will be logged to console and file
+2026-01-11 22:03:33,448 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-11 22:03:33,448 - __main__ - INFO - Scheduler started. Running every minute...
+2026-01-11 22:03:33,449 - __main__ - INFO - Press Ctrl+C to stop
+2026-01-11 22:03:33,450 - apscheduler.scheduler - INFO - Added job "Send Appointment Reminders" to job store "default"
+2026-01-11 22:03:33,461 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-11 22:04:33,457 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:04:33 IST)" (scheduled at 2026-01-11 22:04:33.448256+05:30)
+2026-01-11 22:04:33,458 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:04:33,466 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-11 22:04:33,469 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:04:33,470 - sqlalchemy.engine.Engine - INFO - [generated in 0.00090s] ('2026-01-12 22:04:33.458891', '2026-01-11 22:04:33.465385', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:04:33,483 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:04:33,483 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:05:33 IST)" executed successfully
+2026-01-11 22:05:33,452 - __main__ - INFO - Received signal 2. Shutting down gracefully...
+2026-01-11 22:05:33,453 - __main__ - INFO - Stopping scheduler...
+2026-01-11 22:05:33,454 - apscheduler.scheduler - INFO - Scheduler has been shut down
+2026-01-11 22:05:33,455 - sqlalchemy.engine.Engine - INFO - ROLLBACK
+2026-01-11 22:05:33,456 - __main__ - INFO - Scheduler stopped successfully
+2026-01-11 22:06:26,831 - __main__ - INFO - Initializing Simple Appointment Reminder Scheduler...
+2026-01-11 22:06:26,837 - __main__ - INFO - Starting Simple Appointment Reminder Scheduler...
+2026-01-11 22:06:26,837 - __main__ - INFO - NOTE: WhatsApp integration disabled due to Chrome issues
+2026-01-11 22:06:26,837 - __main__ - INFO - Reminders will be logged to console and file
+2026-01-11 22:06:26,838 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-01-11 22:06:26,838 - __main__ - INFO - Scheduler started. Running every minute...
+2026-01-11 22:06:26,838 - __main__ - INFO - Press Ctrl+C to stop
+2026-01-11 22:06:26,839 - apscheduler.scheduler - INFO - Added job "Send Appointment Reminders" to job store "default"
+2026-01-11 22:06:26,840 - apscheduler.scheduler - INFO - Scheduler started
+2026-01-11 22:07:26,840 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:07:26 IST)" (scheduled at 2026-01-11 22:07:26.838001+05:30)
+2026-01-11 22:07:26,841 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:07:26,876 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-11 22:07:26,886 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:07:26,887 - sqlalchemy.engine.Engine - INFO - [generated in 0.00218s] ('2026-01-12 22:07:26.842454', '2026-01-11 22:07:26.872405', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:07:26,890 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:07:26,891 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:08:26 IST)" executed successfully
+2026-01-11 22:08:26,839 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:09:26 IST)" (scheduled at 2026-01-11 22:08:26.838001+05:30)
+2026-01-11 22:08:26,839 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:08:26,842 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:08:26,843 - sqlalchemy.engine.Engine - INFO - [cached since 59.96s ago] ('2026-01-12 22:08:26.840326', '2026-01-11 22:08:26.840845', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:08:26,844 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:08:26,845 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:09:26 IST)" executed successfully
+2026-01-11 22:09:26,844 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:10:26 IST)" (scheduled at 2026-01-11 22:09:26.838001+05:30)
+2026-01-11 22:09:26,844 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:09:26,846 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:09:26,847 - sqlalchemy.engine.Engine - INFO - [cached since 120s ago] ('2026-01-12 22:09:26.845393', '2026-01-11 22:09:26.846160', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:09:26,848 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:09:26,848 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:10:26 IST)" executed successfully
+2026-01-11 22:10:26,847 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:11:26 IST)" (scheduled at 2026-01-11 22:10:26.838001+05:30)
+2026-01-11 22:10:26,848 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:10:26,849 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:10:26,849 - sqlalchemy.engine.Engine - INFO - [cached since 180s ago] ('2026-01-12 22:10:26.848545', '2026-01-11 22:10:26.848773', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:10:26,850 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:10:26,850 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:11:26 IST)" executed successfully
+2026-01-11 22:11:26,844 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:12:26 IST)" (scheduled at 2026-01-11 22:11:26.838001+05:30)
+2026-01-11 22:11:26,845 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:11:26,847 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:11:26,848 - sqlalchemy.engine.Engine - INFO - [cached since 240s ago] ('2026-01-12 22:11:26.845914', '2026-01-11 22:11:26.846440', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:11:26,849 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:11:26,849 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:12:26 IST)" executed successfully
+2026-01-11 22:12:26,842 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:13:26 IST)" (scheduled at 2026-01-11 22:12:26.838001+05:30)
+2026-01-11 22:12:26,843 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:12:26,845 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:12:26,846 - sqlalchemy.engine.Engine - INFO - [cached since 300s ago] ('2026-01-12 22:12:26.844521', '2026-01-11 22:12:26.844954', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:12:26,848 - __main__ - INFO - Found 3 appointments requiring reminders
+2026-01-11 22:12:26,852 - sqlalchemy.engine.Engine - INFO - SELECT patients.id AS patients_id, patients.created_at AS patients_created_at, patients.updated_at AS patients_updated_at, patients.first_name AS patients_first_name, patients.last_name AS patients_last_name, patients.email AS patients_email, patients.phone AS patients_phone, patients.whatsapp_number AS patients_whatsapp_number, patients.date_of_birth AS patients_date_of_birth, patients.gender AS patients_gender, patients.blood_group AS patients_blood_group, patients.address AS patients_address, patients.emergency_contact_name AS patients_emergency_contact_name, patients.emergency_contact_phone AS patients_emergency_contact_phone, patients.medical_history AS patients_medical_history, patients.allergies AS patients_allergies, patients.current_medications AS patients_current_medications, patients.is_active AS patients_is_active 
+FROM patients 
+WHERE patients.id = ?
+2026-01-11 22:12:26,853 - sqlalchemy.engine.Engine - INFO - [generated in 0.00096s] (2,)
+2026-01-11 22:12:26,857 - sqlalchemy.engine.Engine - INFO - SELECT doctors.id AS doctors_id, doctors.created_at AS doctors_created_at, doctors.updated_at AS doctors_updated_at, doctors.first_name AS doctors_first_name, doctors.last_name AS doctors_last_name, doctors.email AS doctors_email, doctors.phone AS doctors_phone, doctors.license_number AS doctors_license_number, doctors.specialty AS doctors_specialty, doctors.years_experience AS doctors_years_experience, doctors.qualification AS doctors_qualification, doctors.bio AS doctors_bio, doctors.consultation_fee AS doctors_consultation_fee, doctors.is_active AS doctors_is_active, doctors.is_available AS doctors_is_available, doctors.clinic_id AS doctors_clinic_id 
+FROM doctors 
+WHERE doctors.id = ?
+2026-01-11 22:12:26,857 - sqlalchemy.engine.Engine - INFO - [generated in 0.00083s] (2,)
+2026-01-11 22:12:26,860 - sqlalchemy.engine.Engine - INFO - SELECT clinics.id AS clinics_id, clinics.created_at AS clinics_created_at, clinics.updated_at AS clinics_updated_at, clinics.name AS clinics_name, clinics.address AS clinics_address, clinics.phone AS clinics_phone, clinics.email AS clinics_email, clinics.website AS clinics_website, clinics.opening_time AS clinics_opening_time, clinics.closing_time AS clinics_closing_time, clinics.is_active AS clinics_is_active, clinics.emergency_available AS clinics_emergency_available, clinics.description AS clinics_description 
+FROM clinics 
+WHERE clinics.id = ?
+2026-01-11 22:12:26,860 - sqlalchemy.engine.Engine - INFO - [generated in 0.00081s] (1,)
+2026-01-11 22:12:26,861 - __main__ - INFO - REMINDER TO SEND:
+2026-01-11 22:12:26,861 - __main__ - INFO - Patient: Bob Davis
+2026-01-11 22:12:26,862 - __main__ - INFO - Phone: +1-555-1002
+2026-01-11 22:12:26,862 - __main__ - INFO - Appointment: 2026-01-12 04:11:33.520853
+2026-01-11 22:12:26,862 - __main__ - INFO - Message: APPOINTMENT REMINDER
+
+Hello Bob!
+
+You have an upcoming appointment:
+
+Date: January 12, 2026
+Time: 04:11 AM
+Doctor: Dr. Dr. Sarah Johnson
+Clinic: City General Hospital
+Address: 123 Main Street, Downtown, City 12345
+
+Please arrive 15 minutes early for check-in.
+
+To reschedule or cancel, please call us at +1-555-0123
+
+Thank you!
+2026-01-11 22:12:26,863 - __main__ - INFO - --------------------------------------------------
+2026-01-11 22:12:26,864 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.id = ?
+ LIMIT ? OFFSET ?
+2026-01-11 22:12:26,865 - sqlalchemy.engine.Engine - INFO - [generated in 0.00070s] (12, 1, 0)
+2026-01-11 22:12:26,868 - sqlalchemy.engine.Engine - INFO - UPDATE appointments SET updated_at=?, reminder_sent=? WHERE appointments.id = ?
+2026-01-11 22:12:26,868 - sqlalchemy.engine.Engine - INFO - [generated in 0.00056s] ('2026-01-11 16:42:26.868081', 1, 12)
+2026-01-11 22:12:26,881 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-01-11 22:12:27,887 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-11 22:12:27,889 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.id = ?
+2026-01-11 22:12:27,889 - sqlalchemy.engine.Engine - INFO - [generated in 0.00061s] (11,)
+2026-01-11 22:12:27,890 - sqlalchemy.engine.Engine - INFO - SELECT patients.id AS patients_id, patients.created_at AS patients_created_at, patients.updated_at AS patients_updated_at, patients.first_name AS patients_first_name, patients.last_name AS patients_last_name, patients.email AS patients_email, patients.phone AS patients_phone, patients.whatsapp_number AS patients_whatsapp_number, patients.date_of_birth AS patients_date_of_birth, patients.gender AS patients_gender, patients.blood_group AS patients_blood_group, patients.address AS patients_address, patients.emergency_contact_name AS patients_emergency_contact_name, patients.emergency_contact_phone AS patients_emergency_contact_phone, patients.medical_history AS patients_medical_history, patients.allergies AS patients_allergies, patients.current_medications AS patients_current_medications, patients.is_active AS patients_is_active 
+FROM patients 
+WHERE patients.id = ?
+2026-01-11 22:12:27,891 - sqlalchemy.engine.Engine - INFO - [cached since 1.038s ago] (1,)
+2026-01-11 22:12:27,891 - sqlalchemy.engine.Engine - INFO - SELECT doctors.id AS doctors_id, doctors.created_at AS doctors_created_at, doctors.updated_at AS doctors_updated_at, doctors.first_name AS doctors_first_name, doctors.last_name AS doctors_last_name, doctors.email AS doctors_email, doctors.phone AS doctors_phone, doctors.license_number AS doctors_license_number, doctors.specialty AS doctors_specialty, doctors.years_experience AS doctors_years_experience, doctors.qualification AS doctors_qualification, doctors.bio AS doctors_bio, doctors.consultation_fee AS doctors_consultation_fee, doctors.is_active AS doctors_is_active, doctors.is_available AS doctors_is_available, doctors.clinic_id AS doctors_clinic_id 
+FROM doctors 
+WHERE doctors.id = ?
+2026-01-11 22:12:27,892 - sqlalchemy.engine.Engine - INFO - [cached since 1.035s ago] (1,)
+2026-01-11 22:12:27,893 - sqlalchemy.engine.Engine - INFO - SELECT clinics.id AS clinics_id, clinics.created_at AS clinics_created_at, clinics.updated_at AS clinics_updated_at, clinics.name AS clinics_name, clinics.address AS clinics_address, clinics.phone AS clinics_phone, clinics.email AS clinics_email, clinics.website AS clinics_website, clinics.opening_time AS clinics_opening_time, clinics.closing_time AS clinics_closing_time, clinics.is_active AS clinics_is_active, clinics.emergency_available AS clinics_emergency_available, clinics.description AS clinics_description 
+FROM clinics 
+WHERE clinics.id = ?
+2026-01-11 22:12:27,894 - sqlalchemy.engine.Engine - INFO - [cached since 1.034s ago] (1,)
+2026-01-11 22:12:27,895 - __main__ - INFO - REMINDER TO SEND:
+2026-01-11 22:12:27,895 - __main__ - INFO - Patient: Alice Wilson
+2026-01-11 22:12:27,896 - __main__ - INFO - Phone: +1-555-1001
+2026-01-11 22:12:27,896 - __main__ - INFO - Appointment: 2026-01-12 00:11:33.520760
+2026-01-11 22:12:27,896 - __main__ - INFO - Message: APPOINTMENT REMINDER
+
+Hello Alice!
+
+You have an upcoming appointment:
+
+Date: January 12, 2026
+Time: 12:11 AM
+Doctor: Dr. Dr. John Smith
+Clinic: City General Hospital
+Address: 123 Main Street, Downtown, City 12345
+
+Please arrive 15 minutes early for check-in.
+
+To reschedule or cancel, please call us at +1-555-0123
+
+Thank you!
+2026-01-11 22:12:27,896 - __main__ - INFO - --------------------------------------------------
+2026-01-11 22:12:27,897 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.id = ?
+ LIMIT ? OFFSET ?
+2026-01-11 22:12:27,898 - sqlalchemy.engine.Engine - INFO - [cached since 1.034s ago] (11, 1, 0)
+2026-01-11 22:12:27,900 - sqlalchemy.engine.Engine - INFO - UPDATE appointments SET updated_at=?, reminder_sent=? WHERE appointments.id = ?
+2026-01-11 22:12:27,900 - sqlalchemy.engine.Engine - INFO - [cached since 1.033s ago] ('2026-01-11 16:42:27.900128', 1, 11)
+2026-01-11 22:12:27,914 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-01-11 22:12:28,920 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-11 22:12:28,921 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.id = ?
+2026-01-11 22:12:28,921 - sqlalchemy.engine.Engine - INFO - [cached since 1.033s ago] (13,)
+2026-01-11 22:12:28,922 - sqlalchemy.engine.Engine - INFO - SELECT patients.id AS patients_id, patients.created_at AS patients_created_at, patients.updated_at AS patients_updated_at, patients.first_name AS patients_first_name, patients.last_name AS patients_last_name, patients.email AS patients_email, patients.phone AS patients_phone, patients.whatsapp_number AS patients_whatsapp_number, patients.date_of_birth AS patients_date_of_birth, patients.gender AS patients_gender, patients.blood_group AS patients_blood_group, patients.address AS patients_address, patients.emergency_contact_name AS patients_emergency_contact_name, patients.emergency_contact_phone AS patients_emergency_contact_phone, patients.medical_history AS patients_medical_history, patients.allergies AS patients_allergies, patients.current_medications AS patients_current_medications, patients.is_active AS patients_is_active 
+FROM patients 
+WHERE patients.id = ?
+2026-01-11 22:12:28,923 - sqlalchemy.engine.Engine - INFO - [cached since 2.071s ago] (3,)
+2026-01-11 22:12:28,924 - sqlalchemy.engine.Engine - INFO - SELECT doctors.id AS doctors_id, doctors.created_at AS doctors_created_at, doctors.updated_at AS doctors_updated_at, doctors.first_name AS doctors_first_name, doctors.last_name AS doctors_last_name, doctors.email AS doctors_email, doctors.phone AS doctors_phone, doctors.license_number AS doctors_license_number, doctors.specialty AS doctors_specialty, doctors.years_experience AS doctors_years_experience, doctors.qualification AS doctors_qualification, doctors.bio AS doctors_bio, doctors.consultation_fee AS doctors_consultation_fee, doctors.is_active AS doctors_is_active, doctors.is_available AS doctors_is_available, doctors.clinic_id AS doctors_clinic_id 
+FROM doctors 
+WHERE doctors.id = ?
+2026-01-11 22:12:28,924 - sqlalchemy.engine.Engine - INFO - [cached since 2.068s ago] (3,)
+2026-01-11 22:12:28,925 - sqlalchemy.engine.Engine - INFO - SELECT clinics.id AS clinics_id, clinics.created_at AS clinics_created_at, clinics.updated_at AS clinics_updated_at, clinics.name AS clinics_name, clinics.address AS clinics_address, clinics.phone AS clinics_phone, clinics.email AS clinics_email, clinics.website AS clinics_website, clinics.opening_time AS clinics_opening_time, clinics.closing_time AS clinics_closing_time, clinics.is_active AS clinics_is_active, clinics.emergency_available AS clinics_emergency_available, clinics.description AS clinics_description 
+FROM clinics 
+WHERE clinics.id = ?
+2026-01-11 22:12:28,926 - sqlalchemy.engine.Engine - INFO - [cached since 2.066s ago] (1,)
+2026-01-11 22:12:28,927 - __main__ - INFO - REMINDER TO SEND:
+2026-01-11 22:12:28,927 - __main__ - INFO - Patient: Carol Miller
+2026-01-11 22:12:28,927 - __main__ - INFO - Phone: +1-555-1003
+2026-01-11 22:12:28,927 - __main__ - INFO - Appointment: 2026-01-12 10:11:33.520881
+2026-01-11 22:12:28,927 - __main__ - INFO - Message: APPOINTMENT REMINDER
+
+Hello Carol!
+
+You have an upcoming appointment:
+
+Date: January 12, 2026
+Time: 10:11 AM
+Doctor: Dr. Dr. Michaellllll
+Clinic: City General Hospital
+Address: 123 Main Street, Downtown, City 12345
+
+Please arrive 15 minutes early for check-in.
+
+To reschedule or cancel, please call us at +1-555-0123
+
+Thank you!
+2026-01-11 22:12:28,928 - __main__ - INFO - --------------------------------------------------
+2026-01-11 22:12:28,928 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.id = ?
+ LIMIT ? OFFSET ?
+2026-01-11 22:12:28,929 - sqlalchemy.engine.Engine - INFO - [cached since 2.065s ago] (13, 1, 0)
+2026-01-11 22:12:28,930 - sqlalchemy.engine.Engine - INFO - UPDATE appointments SET updated_at=?, reminder_sent=? WHERE appointments.id = ?
+2026-01-11 22:12:28,931 - sqlalchemy.engine.Engine - INFO - [cached since 2.063s ago] ('2026-01-11 16:42:28.930951', 1, 13)
+2026-01-11 22:12:28,945 - sqlalchemy.engine.Engine - INFO - COMMIT
+2026-01-11 22:12:29,950 - __main__ - INFO - Successfully processed 3 appointment reminders
+2026-01-11 22:12:29,951 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:13:26 IST)" executed successfully
+2026-01-11 22:13:26,840 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:14:26 IST)" (scheduled at 2026-01-11 22:13:26.838001+05:30)
+2026-01-11 22:13:26,841 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:13:26,841 - sqlalchemy.engine.Engine - INFO - BEGIN (implicit)
+2026-01-11 22:13:26,842 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:13:26,843 - sqlalchemy.engine.Engine - INFO - [cached since 360s ago] ('2026-01-12 22:13:26.841416', '2026-01-11 22:13:26.841572', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:13:26,844 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:13:26,844 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:14:26 IST)" executed successfully
+2026-01-11 22:14:26,851 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:15:26 IST)" (scheduled at 2026-01-11 22:14:26.838001+05:30)
+2026-01-11 22:14:26,852 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:14:26,853 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:14:26,854 - sqlalchemy.engine.Engine - INFO - [cached since 420s ago] ('2026-01-12 22:14:26.852747', '2026-01-11 22:14:26.852967', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:14:26,854 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:14:26,855 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:15:26 IST)" executed successfully
+2026-01-11 22:15:26,839 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:16:26 IST)" (scheduled at 2026-01-11 22:15:26.838001+05:30)
+2026-01-11 22:15:26,840 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:15:26,842 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:15:26,844 - sqlalchemy.engine.Engine - INFO - [cached since 480s ago] ('2026-01-12 22:15:26.841174', '2026-01-11 22:15:26.841737', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:15:26,845 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:15:26,845 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:16:26 IST)" executed successfully
+2026-01-11 22:16:26,846 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:17:26 IST)" (scheduled at 2026-01-11 22:16:26.838001+05:30)
+2026-01-11 22:16:26,847 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:16:26,848 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:16:26,849 - sqlalchemy.engine.Engine - INFO - [cached since 540s ago] ('2026-01-12 22:16:26.847442', '2026-01-11 22:16:26.847685', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:16:26,850 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:16:26,850 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:17:26 IST)" executed successfully
+2026-01-11 22:17:26,842 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:18:26 IST)" (scheduled at 2026-01-11 22:17:26.838001+05:30)
+2026-01-11 22:17:26,843 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:17:26,844 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:17:26,845 - sqlalchemy.engine.Engine - INFO - [cached since 600s ago] ('2026-01-12 22:17:26.843752', '2026-01-11 22:17:26.844224', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:17:26,849 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:17:26,849 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:18:26 IST)" executed successfully
+2026-01-11 22:18:26,846 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:19:26 IST)" (scheduled at 2026-01-11 22:18:26.838001+05:30)
+2026-01-11 22:18:26,847 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:18:26,848 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:18:26,849 - sqlalchemy.engine.Engine - INFO - [cached since 660s ago] ('2026-01-12 22:18:26.847628', '2026-01-11 22:18:26.847894', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:18:26,849 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:18:26,850 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:19:26 IST)" executed successfully
+2026-01-11 22:19:26,853 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:20:26 IST)" (scheduled at 2026-01-11 22:19:26.838001+05:30)
+2026-01-11 22:19:26,853 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:19:26,855 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:19:26,857 - sqlalchemy.engine.Engine - INFO - [cached since 720s ago] ('2026-01-12 22:19:26.854100', '2026-01-11 22:19:26.854376', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:19:26,859 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:19:26,859 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:20:26 IST)" executed successfully
+2026-01-11 22:20:26,850 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:21:26 IST)" (scheduled at 2026-01-11 22:20:26.838001+05:30)
+2026-01-11 22:20:26,852 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:20:26,854 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:20:26,855 - sqlalchemy.engine.Engine - INFO - [cached since 780s ago] ('2026-01-12 22:20:26.852684', '2026-01-11 22:20:26.853181', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:20:26,857 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:20:26,857 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:21:26 IST)" executed successfully
+2026-01-11 22:21:26,842 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:22:26 IST)" (scheduled at 2026-01-11 22:21:26.838001+05:30)
+2026-01-11 22:21:26,843 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:21:26,844 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:21:26,845 - sqlalchemy.engine.Engine - INFO - [cached since 840s ago] ('2026-01-12 22:21:26.843748', '2026-01-11 22:21:26.844109', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:21:26,846 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:21:26,846 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:22:26 IST)" executed successfully
+2026-01-11 22:22:26,843 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:23:26 IST)" (scheduled at 2026-01-11 22:22:26.838001+05:30)
+2026-01-11 22:22:26,844 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:22:26,846 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:22:26,847 - sqlalchemy.engine.Engine - INFO - [cached since 900s ago] ('2026-01-12 22:22:26.844870', '2026-01-11 22:22:26.845105', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:22:26,848 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:22:26,849 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:23:26 IST)" executed successfully
+2026-01-11 22:23:26,850 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:24:26 IST)" (scheduled at 2026-01-11 22:23:26.838001+05:30)
+2026-01-11 22:23:26,851 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:23:26,853 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:23:26,855 - sqlalchemy.engine.Engine - INFO - [cached since 960s ago] ('2026-01-12 22:23:26.852142', '2026-01-11 22:23:26.852681', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:23:26,857 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:23:26,857 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:24:26 IST)" executed successfully
+2026-01-11 22:24:26,848 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:25:26 IST)" (scheduled at 2026-01-11 22:24:26.838001+05:30)
+2026-01-11 22:24:26,859 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:24:26,860 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:24:26,861 - sqlalchemy.engine.Engine - INFO - [cached since 1020s ago] ('2026-01-12 22:24:26.859637', '2026-01-11 22:24:26.859830', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:24:26,862 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:24:26,862 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:25:26 IST)" executed successfully
+2026-01-11 22:25:26,853 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:26:26 IST)" (scheduled at 2026-01-11 22:25:26.838001+05:30)
+2026-01-11 22:25:26,854 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:25:26,858 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:25:26,860 - sqlalchemy.engine.Engine - INFO - [cached since 1080s ago] ('2026-01-12 22:25:26.855440', '2026-01-11 22:25:26.856389', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:25:26,861 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:25:26,862 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:26:26 IST)" executed successfully
+2026-01-11 22:26:26,854 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:27:26 IST)" (scheduled at 2026-01-11 22:26:26.838001+05:30)
+2026-01-11 22:26:26,855 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:26:26,857 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:26:26,859 - sqlalchemy.engine.Engine - INFO - [cached since 1140s ago] ('2026-01-12 22:26:26.855720', '2026-01-11 22:26:26.856196', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:26:26,860 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:26:26,860 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:27:26 IST)" executed successfully
+2026-01-11 22:27:26,845 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:28:26 IST)" (scheduled at 2026-01-11 22:27:26.838001+05:30)
+2026-01-11 22:27:26,848 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:27:26,849 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:27:26,849 - sqlalchemy.engine.Engine - INFO - [cached since 1200s ago] ('2026-01-12 22:27:26.848224', '2026-01-11 22:27:26.848417', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:27:26,850 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:27:26,850 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:28:26 IST)" executed successfully
+2026-01-11 22:28:26,845 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:29:26 IST)" (scheduled at 2026-01-11 22:28:26.838001+05:30)
+2026-01-11 22:28:26,846 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:28:26,850 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:28:26,852 - sqlalchemy.engine.Engine - INFO - [cached since 1260s ago] ('2026-01-12 22:28:26.847375', '2026-01-11 22:28:26.848508', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:28:26,854 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:28:26,855 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:29:26 IST)" executed successfully
+2026-01-11 22:29:26,846 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:30:26 IST)" (scheduled at 2026-01-11 22:29:26.838001+05:30)
+2026-01-11 22:29:26,849 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:29:26,851 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:29:26,852 - sqlalchemy.engine.Engine - INFO - [cached since 1320s ago] ('2026-01-12 22:29:26.849957', '2026-01-11 22:29:26.850257', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:29:26,857 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:29:26,858 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:30:26 IST)" executed successfully
+2026-01-11 22:30:26,848 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:31:26 IST)" (scheduled at 2026-01-11 22:30:26.838001+05:30)
+2026-01-11 22:30:26,851 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:30:26,856 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:30:26,859 - sqlalchemy.engine.Engine - INFO - [cached since 1380s ago] ('2026-01-12 22:30:26.852347', '2026-01-11 22:30:26.855683', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:30:26,861 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:30:26,861 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:31:26 IST)" executed successfully
+2026-01-11 22:31:26,855 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:32:26 IST)" (scheduled at 2026-01-11 22:31:26.838001+05:30)
+2026-01-11 22:31:26,856 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:31:26,859 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:31:26,861 - sqlalchemy.engine.Engine - INFO - [cached since 1440s ago] ('2026-01-12 22:31:26.857464', '2026-01-11 22:31:26.857857', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:31:26,865 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:31:26,866 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:32:26 IST)" executed successfully
+2026-01-11 22:32:26,844 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:33:26 IST)" (scheduled at 2026-01-11 22:32:26.838001+05:30)
+2026-01-11 22:32:26,847 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:32:26,849 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:32:26,850 - sqlalchemy.engine.Engine - INFO - [cached since 1500s ago] ('2026-01-12 22:32:26.847899', '2026-01-11 22:32:26.848480', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:32:26,851 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:32:26,852 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:33:26 IST)" executed successfully
+2026-01-11 22:33:26,840 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:34:26 IST)" (scheduled at 2026-01-11 22:33:26.838001+05:30)
+2026-01-11 22:33:26,841 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:33:26,842 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:33:26,843 - sqlalchemy.engine.Engine - INFO - [cached since 1560s ago] ('2026-01-12 22:33:26.841749', '2026-01-11 22:33:26.841999', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:33:26,844 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:33:26,845 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:34:26 IST)" executed successfully
+2026-01-11 22:34:26,846 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:35:26 IST)" (scheduled at 2026-01-11 22:34:26.838001+05:30)
+2026-01-11 22:34:26,858 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:34:26,862 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:34:26,866 - sqlalchemy.engine.Engine - INFO - [cached since 1620s ago] ('2026-01-12 22:34:26.859528', '2026-01-11 22:34:26.860818', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:34:26,870 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:34:26,871 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:35:26 IST)" executed successfully
+2026-01-11 22:35:26,853 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:36:26 IST)" (scheduled at 2026-01-11 22:35:26.838001+05:30)
+2026-01-11 22:35:26,854 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:35:26,858 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:35:26,860 - sqlalchemy.engine.Engine - INFO - [cached since 1680s ago] ('2026-01-12 22:35:26.855423', '2026-01-11 22:35:26.855903', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:35:26,862 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:35:26,866 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:36:26 IST)" executed successfully
+2026-01-11 22:36:26,857 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:37:26 IST)" (scheduled at 2026-01-11 22:36:26.838001+05:30)
+2026-01-11 22:36:26,859 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:36:26,862 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:36:26,863 - sqlalchemy.engine.Engine - INFO - [cached since 1740s ago] ('2026-01-12 22:36:26.859991', '2026-01-11 22:36:26.860564', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:36:26,865 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:36:26,865 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:37:26 IST)" executed successfully
+2026-01-11 22:37:26,860 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:38:26 IST)" (scheduled at 2026-01-11 22:37:26.838001+05:30)
+2026-01-11 22:37:26,860 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:37:26,862 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:37:26,862 - sqlalchemy.engine.Engine - INFO - [cached since 1800s ago] ('2026-01-12 22:37:26.861167', '2026-01-11 22:37:26.861397', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:37:26,864 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:37:26,864 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:38:26 IST)" executed successfully
+2026-01-11 22:38:26,858 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:39:26 IST)" (scheduled at 2026-01-11 22:38:26.838001+05:30)
+2026-01-11 22:38:26,860 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:38:26,862 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:38:26,864 - sqlalchemy.engine.Engine - INFO - [cached since 1860s ago] ('2026-01-12 22:38:26.861167', '2026-01-11 22:38:26.861578', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:38:26,865 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:38:26,866 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:39:26 IST)" executed successfully
+2026-01-11 22:39:26,845 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:40:26 IST)" (scheduled at 2026-01-11 22:39:26.838001+05:30)
+2026-01-11 22:39:26,847 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:39:26,848 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:39:26,849 - sqlalchemy.engine.Engine - INFO - [cached since 1920s ago] ('2026-01-12 22:39:26.847195', '2026-01-11 22:39:26.847480', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:39:26,850 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:39:26,850 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:40:26 IST)" executed successfully
+2026-01-11 22:40:26,854 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:41:26 IST)" (scheduled at 2026-01-11 22:40:26.838001+05:30)
+2026-01-11 22:40:26,855 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:40:26,857 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:40:26,857 - sqlalchemy.engine.Engine - INFO - [cached since 1980s ago] ('2026-01-12 22:40:26.855625', '2026-01-11 22:40:26.855912', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:40:26,858 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:40:26,859 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:41:26 IST)" executed successfully
+2026-01-11 22:41:26,852 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:42:26 IST)" (scheduled at 2026-01-11 22:41:26.838001+05:30)
+2026-01-11 22:41:26,854 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:41:26,857 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:41:26,858 - sqlalchemy.engine.Engine - INFO - [cached since 2040s ago] ('2026-01-12 22:41:26.854910', '2026-01-11 22:41:26.855360', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:41:26,860 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:41:26,861 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:42:26 IST)" executed successfully
+2026-01-11 22:42:26,846 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:43:26 IST)" (scheduled at 2026-01-11 22:42:26.838001+05:30)
+2026-01-11 22:42:26,847 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:42:26,862 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:42:26,863 - sqlalchemy.engine.Engine - INFO - [cached since 2100s ago] ('2026-01-12 22:42:26.848598', '2026-01-11 22:42:26.861080', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:42:26,865 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:42:26,865 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:43:26 IST)" executed successfully
+2026-01-11 22:43:26,840 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:44:26 IST)" (scheduled at 2026-01-11 22:43:26.838001+05:30)
+2026-01-11 22:43:26,842 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:43:26,845 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:43:26,846 - sqlalchemy.engine.Engine - INFO - [cached since 2160s ago] ('2026-01-12 22:43:26.842785', '2026-01-11 22:43:26.843713', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:43:26,850 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:43:26,851 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:44:26 IST)" executed successfully
+2026-01-11 22:44:26,844 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:45:26 IST)" (scheduled at 2026-01-11 22:44:26.838001+05:30)
+2026-01-11 22:44:26,845 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:44:26,848 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:44:26,850 - sqlalchemy.engine.Engine - INFO - [cached since 2220s ago] ('2026-01-12 22:44:26.846457', '2026-01-11 22:44:26.846828', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:44:26,852 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:44:26,853 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:45:26 IST)" executed successfully
+2026-01-11 22:45:26,855 - apscheduler.executors.default - INFO - Running job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:46:26 IST)" (scheduled at 2026-01-11 22:45:26.838001+05:30)
+2026-01-11 22:45:26,856 - __main__ - INFO - Checking for appointments requiring reminders...
+2026-01-11 22:45:26,858 - sqlalchemy.engine.Engine - INFO - SELECT appointments.id AS appointments_id, appointments.created_at AS appointments_created_at, appointments.updated_at AS appointments_updated_at, appointments.appointment_date AS appointments_appointment_date, appointments.duration_minutes AS appointments_duration_minutes, appointments.status AS appointments_status, appointments.appointment_type AS appointments_appointment_type, appointments.reason AS appointments_reason, appointments.symptoms AS appointments_symptoms, appointments.notes AS appointments_notes, appointments.prescription AS appointments_prescription, appointments.diagnosis AS appointments_diagnosis, appointments.fee_amount AS appointments_fee_amount, appointments.is_paid AS appointments_is_paid, appointments.reminder_sent AS appointments_reminder_sent, appointments.patient_id AS appointments_patient_id, appointments.doctor_id AS appointments_doctor_id, appointments.clinic_id AS appointments_clinic_id 
+FROM appointments 
+WHERE appointments.appointment_date <= ? AND appointments.appointment_date > ? AND appointments.reminder_sent = 0 AND appointments.status IN (?, ?)
+2026-01-11 22:45:26,860 - sqlalchemy.engine.Engine - INFO - [cached since 2280s ago] ('2026-01-12 22:45:26.857465', '2026-01-11 22:45:26.857865', 'SCHEDULED', 'CONFIRMED')
+2026-01-11 22:45:26,863 - __main__ - INFO - No appointments requiring reminders found
+2026-01-11 22:45:26,864 - apscheduler.executors.default - INFO - Job "Send Appointment Reminders (trigger: interval[0:01:00], next run at: 2026-01-11 22:46:26 IST)" executed successfully
+2026-01-11 22:46:26,850 - __main__ - INFO - Received signal 2. Shutting down gracefully...
+2026-01-11 22:46:26,855 - __main__ - INFO - Stopping scheduler...
+2026-01-11 22:46:26,876 - apscheduler.scheduler - INFO - Scheduler has been shut down
+2026-01-11 22:46:26,888 - sqlalchemy.engine.Engine - INFO - ROLLBACK
+2026-01-11 22:46:26,893 - __main__ - INFO - Scheduler stopped successfully

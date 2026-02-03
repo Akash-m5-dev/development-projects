@@ -1,0 +1,19 @@
+# Hospital Appointment System - MySQL Requirements
+fastapi==0.68.0
+uvicorn==0.15.0
+sqlalchemy==1.4.23
+selenium==4.15.2
+webdriver-manager==4.0.1
+apscheduler==3.10.4
+requests==2.31.0
+
+# MySQL specific dependencies
+pymysql==1.0.2
+cryptography==41.0.7
+mysql-connector-python==8.2.0
+
+# Environment management
+python-dotenv==1.0.0
+
+# Additional utilities
+pydantic==1.10.13

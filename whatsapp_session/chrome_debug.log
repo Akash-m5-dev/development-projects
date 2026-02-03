@@ -1,0 +1,28 @@
+[5144:13932:0125/224757.339:INFO:components\enterprise\browser\controller\chrome_browser_cloud_management_controller.cc:206] No machine level policy manager exists.
+[12684:1008:0125/224757.764:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[19080:340:0125/224757.785:VERBOSE1:components\viz\service\main\viz_main_impl.cc:86] VizNullHypothesis is disabled (not a warning)
+[9468:10480:0125/224758.192:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[16768:9976:0125/224758.245:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[18484:2180:0125/224758.438:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[18688:2720:0125/224758.451:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[5144:13932:0125/224758.937:INFO:CONSOLE:113] "Event handler of 'x-storagemutated-1' event must be added on the initial evaluation of worker script.", source: https://static.whatsapp.net/rsrc.php/v4/yU/r/ZG20bOLp9Lp.js (113)
+[4836:8520:0125/224759.175:INFO:third_party\webrtc\rtc_base\cpu_info.cc:75] Available number of cores: 8
+[5144:13932:0125/224759.388:INFO:CONSOLE:77] "ErrorUtils caught an error:
+
+[uim] Attempting to set multiple UIM tree roots. Expecting only one. Existing root: App, New root: App (multiple-uim-roots)
+
+Subsequent non-fatal errors won't be logged; see https://fburl.com/debugjs. [object Object]", source: https://static.whatsapp.net/rsrc.php/v4/yB/r/tZF0jDCVhsP.js (77)
+[5144:17660:0125/224809.775:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[5144:13932:0125/224810.505:INFO:CONSOLE:113] "Event handler of 'x-storagemutated-1' event must be added on the initial evaluation of worker script.", source: https://static.whatsapp.net/rsrc.php/v4/yU/r/ZG20bOLp9Lp.js (113)
+[19080:11276:0125/224829.539:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 138 is too big.
+[19080:11276:0125/224834.671:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 141 is too big.
+[5144:17660:0125/224835.303:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[19080:11276:0125/224845.226:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 170 is too big.
+[19080:11276:0125/224856.339:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 259 is too big.
+[19080:11276:0125/224907.353:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 217 is too big.
+[19080:11276:0125/224918.612:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 208 is too big.
+[5144:17660:0125/224934.557:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[19080:11276:0125/224940.758:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 109 is too big.
+[19080:11276:0125/224951.936:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 209 is too big.
+[2464:20128:0125/224957.867:VERBOSE1:components\viz\service\main\viz_main_impl.cc:86] VizNullHypothesis is disabled (not a warning)
+[19080:11276:0125/225003.121:ERROR:ui\latency\latency_info.cc:107] CompositorFrameSinkSupport::MaybeSubmitCompositorFrame, LatencyInfo vector size 207 is too big.

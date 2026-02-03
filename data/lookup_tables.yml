@@ -1,0 +1,520 @@
+version: "3.1"
+
+nlu:
+- lookup: doctor_name
+  examples: |
+    - Dr. Smith
+    - Dr. Johnson
+    - Dr. Patel
+    - Dr. Brown
+    - Dr. Williams
+    - Dr. Davis
+    - Dr. Miller
+    - Dr. Wilson
+    - Dr. Taylor
+    - Dr. Anderson
+    - Dr. Thomas
+    - Dr. Jackson
+    - Dr. White
+    - Dr. Harris
+    - Dr. Martin
+    - Dr. Thompson
+    - Dr. Garcia
+    - Dr. Martinez
+    - Dr. Robinson
+    - Dr. Clark
+    - Dr. Rodriguez
+    - Dr. Lewis
+    - Dr. Lee
+    - Dr. Walker
+    - Dr. Hall
+    - Dr. Allen
+    - Dr. Young
+    - Dr. Hernandez
+    - Dr. King
+    - Dr. Wright
+    - Dr. Lopez
+    - Dr. Hill
+    - Dr. Scott
+    - Dr. Green
+    - Dr. Adams
+    - Dr. Baker
+    - Dr. Gonzalez
+    - Dr. Nelson
+    - Dr. Carter
+    - Dr. Mitchell
+    - Dr. Sharma
+    - Dr. Gupta
+    - Dr. Singh
+    - Dr. Kumar
+    - Dr. Agarwal
+    - Dr. Jain
+    - Dr. Bansal
+    - Dr. Agrawal
+    - Dr. Mittal
+    - Dr. Goel
+    - Dr. Arora
+    - Dr. Chopra
+    - Dr. Malhotra
+    - Dr. Kapoor
+    - Dr. Verma
+    - Dr. Sinha
+    - Dr. Joshi
+    - Dr. Mehta
+    - Dr. Shah
+    - Dr. Pandey
+    - Dr. Tiwari
+    - Dr. Mishra
+    - Dr. Yadav
+    - Dr. Saxena
+    - Dr. Bhatia
+    - Dr. Khanna
+    - Dr. Srivastava
+    - Dr. Rastogi
+    - Dr. Chandra
+    - Dr. Dixit
+    - Dr. Shukla
+    - Dr. Dubey
+    - Dr. Tripathi
+    - Dr. Bhardwaj
+    - Dr. Nair
+    - Dr. Menon
+    - Dr. Iyer
+    - Dr. Krishnan
+    - Dr. Raman
+    - Dr. Reddy
+    - Dr. Rao
+    - Dr. Naidu
+    - Dr. Chowdhury
+    - Dr. Mukherjee
+    - Dr. Banerjee
+    - Dr. Ghosh
+    - Dr. Das
+    - Dr. Dutta
+    - Dr. Sengupta
+    - Dr. Chakraborty
+
+- lookup: doctor_specialty
+  examples: |
+    - cardiologist
+    - cardiology
+    - heart specialist
+    - heart doctor
+    - dil ka doctor
+    - cardiac specialist
+    - orthopedic
+    - orthopedist
+    - bone doctor
+    - joint specialist
+    - haddi ka doctor
+    - ortho doctor
+    - dermatologist
+    - dermatology
+    - skin specialist
+    - skin doctor
+    - chamdi ka doctor
+    - neurologist
+    - neurology
+    - brain specialist
+    - nerve doctor
+    - dimag ka doctor
+    - neuro doctor
+    - gynecologist
+    - gynecology
+    - women's health
+    - lady doctor
+    - mahila doctor
+    - gyno doctor
+    - pediatrician
+    - pediatrics
+    - child specialist
+    - kids doctor
+    - bacho ka doctor
+    - child doctor
+    - psychiatrist
+    - psychiatry
+    - mental health
+    - mind doctor
+    - dimagi doctor
+    - ophthalmologist
+    - ophthalmology
+    - eye specialist
+    - eye doctor
+    - ankh ka doctor
+    - ENT specialist
+    - ENT doctor
+    - ear nose throat
+    - otolaryngologist
+    - kan nak gala doctor
+    - urologist
+    - urology
+    - kidney specialist
+    - kidney doctor
+    - gurda doctor
+    - gastroenterologist
+    - gastroenterology
+    - stomach specialist
+    - digestive system
+    - pet ka doctor
+    - gastro doctor
+    - pulmonologist
+    - pulmonology
+    - lung specialist
+    - chest specialist
+    - saans ka doctor
+    - chest doctor
+    - endocrinologist
+    - endocrinology
+    - diabetes specialist
+    - hormone doctor
+    - sugar ka doctor
+    - diabetes doctor
+    - oncologist
+    - oncology
+    - cancer specialist
+    - cancer doctor
+    - radiologist
+    - radiology
+    - scan specialist
+    - x-ray doctor
+    - anesthesiologist
+    - anesthesiology
+    - general physician
+    - general doctor
+    - family doctor
+    - GP
+    - general practitioner
+    - medicine doctor
+    - physician
+    - internal medicine
+    - dentist
+    - dental doctor
+    - teeth doctor
+    - dant ka doctor
+    - physiotherapist
+    - physio doctor
+    - exercise doctor
+    - rheumatologist
+    - arthritis doctor
+    - joint pain doctor
+    - nephrologist
+    - kidney doctor
+    - hematologist
+    - blood doctor
+    - khoon ka doctor
+    - infectious disease
+    - infection doctor
+    - plastic surgeon
+    - cosmetic doctor
+    - beauty doctor
+
+- lookup: department
+  examples: |
+    - cardiology
+    - orthopedic
+    - orthopedics
+    - dermatology
+    - neurology
+    - gynecology
+    - pediatrics
+    - psychiatry
+    - ophthalmology
+    - ENT
+    - urology
+    - gastroenterology
+    - pulmonology
+    - endocrinology
+    - oncology
+    - radiology
+    - anesthesiology
+    - general medicine
+    - internal medicine
+    - surgery
+    - emergency
+    - ICU
+    - OPD
+    - outpatient
+    - inpatient
+    - casualty
+    - trauma
+    - maternity
+    - obstetrics
+    - pathology
+    - laboratory
+    - pharmacy
+    - physiotherapy
+    - rehabilitation
+    - dental
+    - dentistry
+
+- lookup: symptoms
+  examples: |
+    - fever
+    - bukhar
+    - tez bukhar
+    - headache
+    - sir dard
+    - sir mein dard
+    - chest pain
+    - seene mein dard
+    - chest mein pain
+    - back pain
+    - kamar dard
+    - peeth dard
+    - stomach pain
+    - pet dard
+    - pet mein dard
+    - abdominal pain
+    - cough
+    - khansi
+    - sukhi khansi
+    - cold
+    - sardi
+    - jukam
+    - flu
+    - sore throat
+    - gale mein dard
+    - breathing problem
+    - saans lene mein problem
+    - saans ki takleef
+    - shortness of breath
+    - dizziness
+    - chakkar aana
+    - sir ghumna
+    - nausea
+    - jee machalna
+    - ulti aana
+    - vomiting
+    - ulti
+    - diarrhea
+    - dast
+    - loose motion
+    - constipation
+    - kabz
+    - pet saaf nahi hona
+    - fatigue
+    - kamzori
+    - thakawat
+    - weakness
+    - joint pain
+    - jodon mein dard
+    - muscle pain
+    - maans peshi mein dard
+    - skin rash
+    - chamdi par dane
+    - skin problem
+    - itching
+    - khujli
+    - swelling
+    - sujan
+    - high blood pressure
+    - high BP
+    - ucch raktchap
+    - diabetes
+    - sugar
+    - madhumeh
+    - migraine
+    - adhkapari
+    - insomnia
+    - neend nahi aana
+    - anxiety
+    - ghabrahat
+    - depression
+    - udasi
+    - weight loss
+    - vajan kam hona
+    - weight gain
+    - vajan badhna
+    - loss of appetite
+    - bhookh nahi lagna
+    - blurred vision
+    - dhundla dikhna
+    - hearing loss
+    - sunai nahi dena
+    - ear pain
+    - kan mein dard
+    - toothache
+    - dant dard
+    - dental pain
+    - knee pain
+    - ghutne mein dard
+    - shoulder pain
+    - kandhe mein dard
+    - neck pain
+    - gardan mein dard
+    - leg pain
+    - taang mein dard
+    - arm pain
+    - haath mein dard
+    - hand pain
+    - foot pain
+    - pair mein dard
+    - hip pain
+    - ankle pain
+    - wrist pain
+    - elbow pain
+    - chronic pain
+    - purana dard
+    - acute pain
+    - tez dard
+    - burning sensation
+    - jalan
+    - numbness
+    - sunpan
+    - tingling
+    - jhunjhuni
+    - stiffness
+    - akdan
+    - sprain
+    - moch
+    - fracture
+    - haddi tutna
+    - injury
+    - chot
+    - wound
+    - ghav
+    - cut
+    - burn
+    - jalna
+    - bruise
+    - allergy
+    - allergi
+    - asthma
+    - dama
+    - hypertension
+    - heart palpitations
+    - dil ki dharakna
+    - irregular heartbeat
+    - chest tightness
+    - seene mein bharipan
+    - acid reflux
+    - acidity
+    - khatti dakaar
+    - heartburn
+    - indigestion
+    - badhazmii
+    - bloating
+    - pet mein gas
+    - gas
+    - cramps
+    - marod
+    - menstrual problems
+    - mahavari ki samasya
+    - periods problem
+    - pregnancy
+    - garbhavastha
+    - infertility
+    - banjhpan
+    - urinary problems
+    - peshab ki samasya
+    - kidney stones
+    - pathri
+    - liver problems
+    - jigar ki samasya
+    - thyroid problems
+    - thyroid ki samasya
+    - hormone imbalance
+    - sleep disorders
+    - neend ki samasya
+    - stress
+    - tanav
+    - panic attacks
+    - ghabrahat ke daure
+    - mood swings
+    - mizaj mein badlav
+
+- lookup: appointment_type
+  examples: |
+    - consultation
+    - follow-up
+    - follow up
+    - checkup
+    - check-up
+    - routine checkup
+    - regular checkup
+    - health checkup
+    - medical checkup
+    - annual checkup
+    - preventive checkup
+    - screening
+    - diagnosis
+    - treatment
+    - therapy
+    - counseling
+    - second opinion
+    - urgent care
+    - emergency
+    - surgery consultation
+    - pre-operative
+    - post-operative
+    - vaccination
+    - immunization
+    - blood test
+    - lab test
+    - scan
+    - X-ray
+    - MRI
+    - CT scan
+    - ultrasound
+    - ECG
+    - EKG
+    - biopsy
+    - procedure
+    - minor surgery
+    - major surgery
+    - dental cleaning
+    - dental checkup
+    - eye exam
+    - vision test
+    - hearing test
+    - physical therapy
+    - rehabilitation
+    - maternity care
+    - prenatal care
+    - postnatal care
+    - pediatric care
+    - geriatric care
+    - mental health
+    - psychiatric evaluation
+    - psychological assessment
+
+- lookup: time_period
+  examples: |
+    - morning
+    - afternoon
+    - evening
+    - night
+    - early morning
+    - late morning
+    - early afternoon
+    - late afternoon
+    - early evening
+    - late evening
+    - dawn
+    - noon
+    - midnight
+    - AM
+    - PM
+    - forenoon
+    - after lunch
+    - before lunch
+    - after dinner
+    - before dinner
+
+- lookup: urgency_level
+  examples: |
+    - urgent
+    - emergency
+    - immediate
+    - ASAP
+    - as soon as possible
+    - critical
+    - serious
+    - high priority
+    - normal
+    - routine
+    - regular
+    - low priority
+    - non-urgent
+    - elective
+    - scheduled

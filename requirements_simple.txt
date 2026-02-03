@@ -1,0 +1,8 @@
+# Ultra-simple requirements that work on any Python version
+fastapi==0.68.0
+uvicorn==0.15.0
+sqlalchemy==1.4.23
+selenium==4.15.2
+webdriver-manager==4.0.1
+apscheduler==3.10.4
+requests==2.31.0

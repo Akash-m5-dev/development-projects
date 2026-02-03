@@ -1,0 +1,496 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hello
+    - hi
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - namaste
+    - hi there
+    - hello there
+    - hey there
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - talk to you later
+    - thanks bye
+    - thank you bye
+    - good bye
+    - bye bye
+    - see ya
+    - catch you later
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yep
+    - sure
+    - of course
+    - that sounds good
+    - correct
+    - right
+    - ok
+    - okay
+    - confirm
+    - confirmed
+    - proceed
+    - go ahead
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - no thanks
+    - no thank you
+    - I don't think so
+    - don't want that
+    - no way
+    - cancel
+    - stop
+
+- intent: book_appointment
+  examples: |
+    - I want to book an appointment
+    - Book an appointment for me
+    - I need to see a doctor
+    - Schedule an appointment
+    - Can I get an appointment?
+    - I would like to book an appointment with [Dr. Smith](doctor_name)
+    - Book me an appointment for [tomorrow](date)
+    - I need an appointment on [Monday](date)
+    - Schedule me with [cardiologist](doctor_specialty) 
+    - I want to see [Dr. Johnson](doctor_name) on [15th January](date)
+    - Book appointment with [Dr. Patel](doctor_name) at [2 PM](time)
+    - I need to see a [dermatologist](doctor_specialty) next week
+    - Can I book an appointment for [chest pain](symptoms)?
+    - Schedule me for [routine checkup](appointment_type)
+    - I want an appointment with [orthopedic](doctor_specialty) doctor
+    - Book me with [Dr. Williams](doctor_name) for [back pain](symptoms)
+    - I need urgent appointment for [fever](symptoms)
+    - Can I see [Dr. Brown](doctor_name) this [Friday](date) at [10 AM](time)?
+    - Schedule appointment for [diabetes checkup](appointment_type)
+    - I want to book for [consultation](appointment_type)
+    - Appointment chahiye [Dr. Sharma](doctor_name) ke saath
+    - Doctor se milna hai [tomorrow](date)
+    - [Heart specialist](doctor_specialty) ka appointment book karo
+    - [Kal](date) [morning](time_period) mein appointment chahiye
+    - [Dr. Gupta](doctor_name) se [checkup](appointment_type) karwana hai
+    - [Fever](symptoms) hai, doctor dikhana hai
+    - [Emergency](urgency_level) appointment book karo
+    - [Stomach pain](symptoms) ke liye doctor chahiye
+    - [Next week](date) appointment fix karo
+    - [Skin problem](symptoms) hai, [dermatologist](doctor_specialty) chahiye
+    - [Blood pressure](symptoms) check karwana hai
+    - [Diabetes](symptoms) ka [follow-up](appointment_type) chahiye
+    - [Eye doctor](doctor_specialty) ka appointment book karo
+    - [Headache](symptoms) problem hai, doctor se milna hai
+    - [Joint pain](symptoms) ke liye [orthopedic](doctor_specialty) chahiye
+    - [Pregnancy](symptoms) checkup karwana hai
+    - [Child](patient_type) ka appointment book karo
+    - [Lady doctor](doctor_specialty) chahiye
+    - [General physician](doctor_specialty) se milna hai
+    - [Vaccination](appointment_type) karwana hai
+    - [Health checkup](appointment_type) book karo
+    - [Surgery](appointment_type) ke liye consultation chahiye
+    - [Report](appointment_type) discuss karna hai doctor se
+    - [Medicine](appointment_type) change karna hai
+    - [Second opinion](appointment_type) chahiye
+    - Appointment lena hai [Dr. Singh](doctor_name) se
+    - [Kal subah](date) [9 baje](time) appointment chahiye
+    - [Chest pain](symptoms) ho raha hai, [cardiologist](doctor_specialty) chahiye
+    - [Kidney stone](symptoms) ka treatment chahiye
+    - [Thyroid](symptoms) check karwana hai
+    - [Asthma](symptoms) ka [follow-up](appointment_type) hai
+    - [Allergy](symptoms) test karwana hai
+    - [X-ray](appointment_type) karwana hai
+    - [Blood test](appointment_type) ka appointment chahiye
+    - [Physiotherapy](appointment_type) session book karo
+
+- intent: cancel_appointment
+  examples: |
+    - Cancel my appointment
+    - I want to cancel my appointment
+    - Cancel appointment
+    - I need to cancel
+    - Remove my appointment
+    - Delete my appointment
+    - Cancel my booking
+    - I can't make it to my appointment
+    - Cancel my appointment with [Dr. Smith](doctor_name)
+    - Cancel my appointment on [Monday](date)
+    - Cancel my [2 PM](time) appointment
+    - I want to cancel my appointment tomorrow
+    - Cancel my appointment for [15th January](date)
+    - Remove my appointment with [Dr. Johnson](doctor_name)
+    - I need to cancel my appointment at [10 AM](time)
+    - Cancel booking for [tomorrow](date)
+    - Delete my appointment on [Friday](date)
+    - I can't come for my appointment on [Monday](date)
+    - Appointment cancel karna hai
+    - [Dr. Sharma](doctor_name) ka appointment cancel karo
+    - [Kal](date) wala appointment cancel karo
+    - [Morning](time_period) ka appointment cancel karna hai
+    - Booking cancel karo
+    - Appointment nahi aa sakta
+    - [Monday](date) ko nahi aa sakta
+    - [2 baje](time) wala appointment cancel karo
+    - Doctor se milna cancel karna hai
+    - Appointment radd karo
+    - [Next week](date) ka appointment cancel karo
+    - [Dr. Gupta](doctor_name) se milna cancel karna hai
+    - [Checkup](appointment_type) cancel karo
+    - [Follow-up](appointment_type) cancel karna hai
+    - Emergency mein appointment cancel karna pada
+    - Fever theek ho gaya, appointment cancel karo
+    - Office work hai, appointment cancel karo
+    - Family function hai, cancel karna hai
+    - Travel plan hai, appointment cancel karo
+    - Appointment postpone karna hai
+    - Date change karna hai appointment ka
+
+- intent: reschedule_appointment
+  examples: |
+    - Reschedule my appointment
+    - I want to reschedule
+    - Change my appointment time
+    - Move my appointment
+    - Reschedule my booking
+    - Can I change my appointment?
+    - I need to reschedule my appointment
+    - Change my appointment to another day
+    - Reschedule my appointment with [Dr. Smith](doctor_name)
+    - Move my appointment from [Monday](date) to [Tuesday](date)
+    - Change my [2 PM](time) appointment to [4 PM](time)
+    - Reschedule my appointment to [next week](date)
+    - I want to change my appointment time to [morning](time_period)
+    - Move my appointment with [Dr. Johnson](doctor_name) to [Friday](date)
+    - Can I reschedule my [10 AM](time) slot?
+    - Change my appointment from [tomorrow](date) to [day after](date)
+    - Reschedule to [evening](time_period) slot
+    - Move my booking to [next Monday](date)
+
+- intent: check_doctor_availability
+  examples: |
+    - Is [Dr. Smith](doctor_name) available?
+    - Check doctor availability
+    - When is [Dr. Johnson](doctor_name) available?
+    - Doctor availability
+    - Is [Dr. Patel](doctor_name) free tomorrow?
+    - Check if [cardiologist](doctor_specialty) is available
+    - When can I see [Dr. Brown](doctor_name)?
+    - Is there any slot available with [Dr. Williams](doctor_name)?
+    - Check [Dr. Davis](doctor_name) schedule
+    - When is [orthopedic](doctor_specialty) doctor available?
+    - Is [Dr. Miller](doctor_name) available on [Monday](date)?
+    - Check availability for [dermatologist](doctor_specialty)
+    - When can I get appointment with [Dr. Wilson](doctor_name)?
+    - Is [Dr. Taylor](doctor_name) free at [2 PM](time)?
+    - Check doctor slots for [tomorrow](date)
+    - Any available slots with [neurologist](doctor_specialty)?
+    - Is [Dr. Anderson](doctor_name) available this [week](date)?
+    - Check [gynecologist](doctor_specialty) availability
+    - [Dr. Sharma](doctor_name) available hai kya?
+    - Doctor ki availability check karo
+    - [Kal](date) [Dr. Gupta](doctor_name) free hai?
+    - [Cardiologist](doctor_specialty) available hai kab?
+    - [Heart specialist](doctor_specialty) ka time kya hai?
+    - [Dr. Singh](doctor_name) ka schedule check karo
+    - [Monday](date) ko [orthopedic](doctor_specialty) doctor free hai?
+    - [Eye doctor](doctor_specialty) available hai kya?
+    - [Lady doctor](doctor_specialty) ka time batao
+    - [Child specialist](doctor_specialty) available hai?
+    - [Skin doctor](doctor_specialty) free hai kab?
+    - [General physician](doctor_specialty) available hai?
+    - [Morning](time_period) mein doctor available hai?
+    - [Evening](time_period) ka slot hai kya?
+    - [Next week](date) doctor free hai?
+    - [Emergency](urgency_level) mein doctor mil sakta hai?
+    - [Today](date) doctor available hai?
+    - [Weekend](date) mein doctor hai?
+    - [Holiday](date) mein clinic khula hai?
+    - [Night](time_period) mein doctor available hai?
+    - [Urgent](urgency_level) appointment mil sakta hai?
+    - Same day appointment possible hai?
+    - Walk-in appointment hai kya?
+    - Without appointment doctor se mil sakte hai?
+
+- intent: check_clinic_timings
+  examples: |
+    - What are the clinic timings?
+    - Clinic hours
+    - When is the hospital open?
+    - Hospital timings
+    - What time does clinic open?
+    - What time does hospital close?
+    - Clinic opening hours
+    - Hospital working hours
+    - When can I visit the clinic?
+    - What are your operating hours?
+    - Clinic schedule
+    - Hospital schedule
+    - What time does [cardiology](department) department open?
+    - [Orthopedic](department) department timings
+    - When is [emergency](department) open?
+    - [OPD](department) timings
+    - What are the visiting hours?
+    - When is [Dr. Smith](doctor_name) available today?
+    - [Dermatology](department) clinic hours
+
+- intent: ask_appointment_details
+  examples: |
+    - What are my appointment details?
+    - Show my appointments
+    - My appointment info
+    - When is my next appointment?
+    - Appointment details
+    - My booking details
+    - What appointments do I have?
+    - Show my scheduled appointments
+    - My upcoming appointments
+    - When is my appointment with [Dr. Smith](doctor_name)?
+    - What time is my appointment tomorrow?
+    - My appointment on [Monday](date)
+    - Show appointments for this week
+    - My next appointment details
+    - When do I have to visit?
+
+- intent: ask_doctor_info
+  examples: |
+    - Tell me about [Dr. Smith](doctor_name)
+    - Doctor information
+    - [Dr. Johnson](doctor_name) details
+    - Who is [Dr. Patel](doctor_name)?
+    - [Dr. Brown](doctor_name) specialization
+    - Doctor profile
+    - [Dr. Williams](doctor_name) qualification
+    - Tell me about [cardiologist](doctor_specialty)
+    - [Orthopedic](doctor_specialty) doctor details
+    - [Dr. Davis](doctor_name) experience
+    - Doctor's background
+    - [Dermatologist](doctor_specialty) information
+    - [Dr. Miller](doctor_name) consultation fee
+
+- intent: ask_location_directions
+  examples: |
+    - Where is the hospital?
+    - Hospital location
+    - Hospital address
+    - How to reach hospital?
+    - Directions to hospital
+    - Where is [cardiology](department) department?
+    - [Dr. Smith](doctor_name) clinic location
+    - How to reach [orthopedic](department) department?
+    - Hospital directions
+    - Where is [OPD](department)?
+    - [Emergency](department) location
+    - Clinic address
+    - How to find [Dr. Johnson](doctor_name) office?
+
+- intent: ask_fees_payment
+  examples: |
+    - What is the consultation fee?
+    - Doctor fees
+    - How much does it cost?
+    - Consultation charges
+    - [Dr. Smith](doctor_name) fees
+    - Payment methods
+    - How to pay?
+    - Consultation cost
+    - [Cardiologist](doctor_specialty) fees
+    - Treatment charges
+    - What are the charges?
+    - Fee structure
+    - [Dr. Johnson](doctor_name) consultation fee
+
+- intent: emergency_help
+  examples: |
+    - Emergency
+    - I need urgent help
+    - Medical emergency
+    - Urgent appointment
+    - Emergency appointment
+    - I need immediate help
+    - This is urgent
+    - Emergency case
+    - Urgent medical help
+    - I need to see doctor immediately
+    - Emergency consultation
+    - Urgent care needed
+    - Medical emergency help
+
+- intent: ask_symptoms_advice
+  examples: |
+    - I have [fever](symptoms)
+    - I am feeling [chest pain](symptoms)
+    - [Headache](symptoms) problem
+    - [Back pain](symptoms) issue
+    - I have [cough](symptoms) and [cold](symptoms)
+    - [Stomach pain](symptoms) since morning
+    - [Breathing problem](symptoms)
+    - [Skin rash](symptoms) appeared
+    - [Joint pain](symptoms) in knee
+    - [Dizziness](symptoms) and [nausea](symptoms)
+    - What to do for [fever](symptoms)?
+    - [Migraine](symptoms) treatment
+    - [Diabetes](symptoms) management
+
+- intent: ask_reports_tests
+  examples: |
+    - I have my test reports
+    - Blood test results
+    - X-ray reports
+    - Lab reports ready
+    - Test results available
+    - Medical reports
+    - Scan reports
+    - I got my reports
+    - Test reports discussion
+    - Report consultation needed
+    - Review my reports
+    - Discuss test results
+
+- intent: show_doctors
+  examples: |
+    - Show all doctors
+    - List all doctors
+    - Show me doctors
+    - All doctors
+    - Doctor list
+    - Available doctors
+    - Show doctors list
+    - Display all doctors
+    - Who are the doctors?
+    - All available doctors
+    - Show me all doctors
+    - List of doctors
+    - Doctors ki list dikhao
+    - Saare doctors batao
+    - Doctors ka list chahiye
+    - Kaun kaun se doctors hai?
+    - Hospital mein kaun se doctors hai?
+    - Available doctors batao
+    - Doctors ke naam batao
+    - Show [cardiology](doctor_specialty) doctors
+    - [Orthopedic](doctor_specialty) doctors list
+    - [Pediatric](doctor_specialty) doctors
+    - [Gynecology](doctor_specialty) doctors
+    - [Dermatology](doctor_specialty) doctors
+    - [Neurology](doctor_specialty) doctors
+    - Heart doctors
+    - Bone doctors
+    - Child doctors
+    - Skin doctors
+    - Brain doctors
+
+- intent: show_appointments
+  examples: |
+    - Show all appointments
+    - List appointments
+    - All appointments
+    - Today's appointments
+    - Tomorrow's appointments
+    - Show appointments for today
+    - Display appointments
+    - Appointment list
+    - All bookings
+    - Show bookings
+    - Appointments ki list
+    - Aaj ke appointments
+    - Kal ke appointments
+    - Saare appointments dikhao
+    - Booking list chahiye
+    - Show appointments for [Dr. Smith](doctor_name)
+    - [Dr. Patel](doctor_name) ke appointments
+    - [Monday](date) ke appointments
+    - [Tomorrow](date) appointments
+    - This week appointments
+    - Next week appointments
+    - Show my appointments
+    - My appointment history
+
+- intent: show_patients
+  examples: |
+    - Show all patients
+    - List patients
+    - Patient list
+    - All patients
+    - Display patients
+    - Show patients list
+    - Who are the patients?
+    - Patients ki list
+    - Saare patients dikhao
+    - Patient records
+    - Show patient details
+    - Patient information
+    - All registered patients
+
+- intent: show_clinics
+  examples: |
+    - Show all clinics
+    - List clinics
+    - Clinic list
+    - All clinics
+    - Available clinics
+    - Show clinics
+    - Display clinics
+    - Clinic information
+    - Clinics ki list
+    - Saare clinics dikhao
+    - Hospital ke clinics
+    - Departments list
+    - Show departments
+
+- intent: search_doctor
+  examples: |
+    - Search for [Dr. Smith](doctor_name)
+    - Find [Dr. Patel](doctor_name)
+    - Look for [cardiologist](doctor_specialty)
+    - Search [orthopedic](doctor_specialty) doctor
+    - Find [heart](doctor_specialty) specialist
+    - Search doctor by name [Dr. Johnson](doctor_name)
+    - Find doctor in [cardiology](doctor_specialty)
+    - [Dr. Sharma](doctor_name) ko dhundo
+    - [Heart specialist](doctor_specialty) dhundo
+    - [Bone doctor](doctor_specialty) chahiye
+    - [Skin doctor](doctor_specialty) search karo
+    - [Child specialist](doctor_specialty) find karo
+
+- intent: get_doctor_schedule
+  examples: |
+    - [Dr. Smith](doctor_name) schedule
+    - Show [Dr. Patel](doctor_name) timings
+    - [Dr. Johnson](doctor_name) availability
+    - When does [Dr. Brown](doctor_name) work?
+    - [Dr. Williams](doctor_name) working hours
+    - [Dr. Davis](doctor_name) clinic hours
+    - Doctor schedule
+    - Show doctor timings
+    - [Dr. Sharma](doctor_name) ka schedule
+    - [Dr. Gupta](doctor_name) ka time
+    - Doctor ka working time
+    - [Cardiologist](doctor_specialty) schedule
+    - [Orthopedic](doctor_specialty) doctor timings
+
+- intent: out_of_scope
+  examples: |
+    - What's the weather like?
+    - Tell me a joke
+    - What's your name?
+    - How old are you?
+    - What can you do?
+    - I want to order food
+    - Book a taxi
+    - Movie tickets
+    - Flight booking
+    - Hotel reservation
+    - Shopping
+    - News updates

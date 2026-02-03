@@ -1,0 +1,359 @@
+version: "3.1"
+
+stories:
+
+- story: greet and book appointment
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: book_appointment
+    entities:
+    - doctor_name: "Dr. Smith"
+    - date: "tomorrow"
+  - slot_was_set:
+    - doctor_name: "Dr. Smith"
+    - date: "tomorrow"
+  - action: appointment_form
+  - active_loop: appointment_form
+  - slot_was_set:
+    - requested_slot: time
+  - intent: inform
+    entities:
+    - time: "2 PM"
+  - slot_was_set:
+    - time: "2 PM"
+  - slot_was_set:
+    - requested_slot: patient_name
+  - intent: inform
+    entities:
+    - patient_name: "John Doe"
+  - slot_was_set:
+    - patient_name: "John Doe"
+  - slot_was_set:
+    - requested_slot: symptoms
+  - intent: inform
+    entities:
+    - symptoms: "chest pain"
+  - slot_was_set:
+    - symptoms: "chest pain"
+  - slot_was_set:
+    - requested_slot: null
+  - active_loop: null
+  - action: action_book_appointment
+  - action: utter_appointment_booked
+
+- story: book appointment with specialty
+  steps:
+  - intent: book_appointment
+    entities:
+    - doctor_specialty: "cardiologist"
+    - date: "Monday"
+  - slot_was_set:
+    - doctor_specialty: "cardiologist"
+    - date: "Monday"
+  - action: appointment_form
+  - active_loop: appointment_form
+  - slot_was_set:
+    - requested_slot: doctor_name
+  - intent: inform
+    entities:
+    - doctor_name: "Dr. Johnson"
+  - slot_was_set:
+    - doctor_name: "Dr. Johnson"
+  - slot_was_set:
+    - requested_slot: time
+  - intent: inform
+    entities:
+    - time: "10 AM"
+  - slot_was_set:
+    - time: "10 AM"
+  - slot_was_set:
+    - requested_slot: patient_name
+  - intent: inform
+    entities:
+    - patient_name: "Jane Smith"
+  - slot_was_set:
+    - patient_name: "Jane Smith"
+  - slot_was_set:
+    - requested_slot: symptoms
+  - intent: inform
+    entities:
+    - symptoms: "routine checkup"
+  - slot_was_set:
+    - symptoms: "routine checkup"
+  - slot_was_set:
+    - requested_slot: null
+  - active_loop: null
+  - action: action_book_appointment
+  - action: utter_appointment_booked
+
+- story: cancel appointment
+  steps:
+  - intent: cancel_appointment
+    entities:
+    - doctor_name: "Dr. Smith"
+    - date: "tomorrow"
+  - slot_was_set:
+    - doctor_name: "Dr. Smith"
+    - date: "tomorrow"
+  - action: action_cancel_appointment
+  - action: utter_appointment_cancelled
+
+- story: cancel appointment without details
+  steps:
+  - intent: cancel_appointment
+  - action: action_get_appointment_details
+  - action: utter_ask_which_appointment
+  - intent: inform
+    entities:
+    - appointment_id: "APT123"
+  - slot_was_set:
+    - appointment_id: "APT123"
+  - action: action_cancel_appointment
+  - action: utter_appointment_cancelled
+
+- story: reschedule appointment
+  steps:
+  - intent: reschedule_appointment
+    entities:
+    - doctor_name: "Dr. Johnson"
+    - date: "Friday"
+  - slot_was_set:
+    - doctor_name: "Dr. Johnson"
+    - date: "Friday"
+  - action: utter_ask_date
+  - intent: inform
+    entities:
+    - date: "next Monday"
+  - slot_was_set:
+    - date: "next Monday"
+  - action: utter_ask_time
+  - intent: inform
+    entities:
+    - time: "3 PM"
+  - slot_was_set:
+    - time: "3 PM"
+  - action: action_reschedule_appointment
+  - action: utter_appointment_rescheduled
+
+- story: check doctor availability
+  steps:
+  - intent: check_doctor_availability
+    entities:
+    - doctor_name: "Dr. Smith"
+  - slot_was_set:
+    - doctor_name: "Dr. Smith"
+  - action: action_check_doctor_availability
+  - action: utter_doctor_availability
+
+- story: check doctor availability by specialty
+  steps:
+  - intent: check_doctor_availability
+    entities:
+    - doctor_specialty: "orthopedic"
+  - slot_was_set:
+    - doctor_specialty: "orthopedic"
+  - action: action_check_doctor_availability
+  - action: utter_doctor_availability
+
+- story: check clinic timings
+  steps:
+  - intent: check_clinic_timings
+  - action: action_get_clinic_timings
+  - action: utter_clinic_timings
+
+- story: check department timings
+  steps:
+  - intent: check_clinic_timings
+    entities:
+    - department: "cardiology"
+  - slot_was_set:
+    - department: "cardiology"
+  - action: action_get_clinic_timings
+  - action: utter_clinic_timings
+
+- story: ask appointment details
+  steps:
+  - intent: ask_appointment_details
+  - action: action_get_appointment_details
+
+- story: ask doctor information
+  steps:
+  - intent: ask_doctor_info
+    entities:
+    - doctor_name: "Dr. Smith"
+  - slot_was_set:
+    - doctor_name: "Dr. Smith"
+  - action: action_get_doctor_info
+
+- story: emergency help
+  steps:
+  - intent: emergency_help
+  - action: action_handle_emergency
+  - action: utter_emergency_help
+
+- story: ask fees and payment
+  steps:
+  - intent: ask_fees_payment
+  - action: utter_fees_info
+
+- story: ask location and directions
+  steps:
+  - intent: ask_location_directions
+  - action: utter_location_info
+
+- story: symptoms advice
+  steps:
+  - intent: ask_symptoms_advice
+    entities:
+    - symptoms: "fever"
+  - slot_was_set:
+    - symptoms: "fever"
+  - action: utter_ask_doctor_name
+  - intent: inform
+    entities:
+    - doctor_name: "general physician"
+  - slot_was_set:
+    - doctor_name: "general physician"
+  - action: appointment_form
+  - active_loop: appointment_form
+
+- story: out of scope
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+
+- story: goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: appointment booking with confirmation
+  steps:
+  - intent: book_appointment
+    entities:
+    - doctor_name: "Dr. Patel"
+    - date: "next Tuesday"
+    - time: "11 AM"
+  - slot_was_set:
+    - doctor_name: "Dr. Patel"
+    - date: "next Tuesday"
+    - time: "11 AM"
+  - action: appointment_form
+  - active_loop: appointment_form
+  - slot_was_set:
+    - requested_slot: patient_name
+  - intent: inform
+    entities:
+    - patient_name: "Mike Johnson"
+  - slot_was_set:
+    - patient_name: "Mike Johnson"
+  - slot_was_set:
+    - requested_slot: symptoms
+  - intent: inform
+    entities:
+    - symptoms: "back pain"
+  - slot_was_set:
+    - symptoms: "back pain"
+  - slot_was_set:
+    - requested_slot: null
+  - active_loop: null
+  - action: utter_ask_confirmation
+  - intent: affirm
+  - action: action_book_appointment
+  - action: utter_appointment_booked
+
+- story: appointment booking denied confirmation
+  steps:
+  - intent: book_appointment
+    entities:
+    - doctor_name: "Dr. Wilson"
+  - slot_was_set:
+    - doctor_name: "Dr. Wilson"
+  - action: appointment_form
+  - active_loop: appointment_form
+  - slot_was_set:
+    - requested_slot: date
+  - intent: inform
+    entities:
+    - date: "Friday"
+  - slot_was_set:
+    - date: "Friday"
+  - slot_was_set:
+    - requested_slot: time
+  - intent: inform
+    entities:
+    - time: "4 PM"
+  - slot_was_set:
+    - time: "4 PM"
+  - slot_was_set:
+    - requested_slot: patient_name
+  - intent: inform
+    entities:
+    - patient_name: "Sarah Davis"
+  - slot_was_set:
+    - patient_name: "Sarah Davis"
+  - slot_was_set:
+    - requested_slot: symptoms
+  - intent: inform
+    entities:
+    - symptoms: "skin rash"
+  - slot_was_set:
+    - symptoms: "skin rash"
+  - slot_was_set:
+    - requested_slot: null
+  - active_loop: null
+  - action: utter_ask_confirmation
+  - intent: deny
+  - action: utter_ask_date
+  - intent: inform
+    entities:
+    - date: "next Monday"
+  - slot_was_set:
+    - date: "next Monday"
+  - action: utter_ask_confirmation
+  - intent: affirm
+  - action: action_book_appointment
+  - action: utter_appointment_booked
+
+- story: doctor not available
+  steps:
+  - intent: book_appointment
+    entities:
+    - doctor_name: "Dr. Brown"
+    - date: "Sunday"
+  - slot_was_set:
+    - doctor_name: "Dr. Brown"
+    - date: "Sunday"
+  - action: action_check_doctor_availability
+  - action: utter_doctor_not_available
+  - intent: inform
+    entities:
+    - date: "Monday"
+  - slot_was_set:
+    - date: "Monday"
+  - action: appointment_form
+  - active_loop: appointment_form
+
+- story: multiple appointments found for cancellation
+  steps:
+  - intent: cancel_appointment
+  - action: action_get_appointment_details
+  - action: utter_ask_which_appointment
+  - intent: inform
+    entities:
+    - date: "tomorrow"
+    - time: "2 PM"
+  - slot_was_set:
+    - date: "tomorrow"
+    - time: "2 PM"
+  - action: action_cancel_appointment
+  - action: utter_appointment_cancelled
+
+- story: no appointments found
+  steps:
+  - intent: ask_appointment_details
+  - action: action_get_appointment_details
+  - action: utter_no_appointments_found
+  - intent: affirm
+  - action: utter_ask_doctor_name

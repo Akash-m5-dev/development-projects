@@ -1,0 +1,87 @@
+version: "3.1"
+
+nlu:
+- regex: phone_number
+  examples: |
+    - \+?[1-9]\d{1,14}
+    - \d{10}
+    - \(\d{3}\)\s?\d{3}-?\d{4}
+
+- regex: appointment_id
+  examples: |
+    - APT\d{3,6}
+    - APPT\d{3,6}
+    - [A-Z]{2,3}\d{3,6}
+
+- regex: time
+  examples: |
+    - \d{1,2}:\d{2}\s?(AM|PM|am|pm)
+    - \d{1,2}\s?(AM|PM|am|pm)
+    - \d{1,2}:\d{2}
+    - \d{1,2}\s?(baje|o'clock)
+    - (subah|morning)\s+\d{1,2}
+    - (dopahar|afternoon)\s+\d{1,2}
+    - (shaam|evening)\s+\d{1,2}
+    - (raat|night)\s+\d{1,2}
+    - \d{1,2}\s+(subah|dopahar|shaam|raat)
+    - (savere|early morning)
+    - (der raat|late night)
+    - (lunch time|khane ka time)
+    - (dinner time|raat ka khana)
+
+- regex: date
+  examples: |
+    - \d{1,2}[/-]\d{1,2}[/-]\d{2,4}
+    - \d{1,2}(st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)
+    - (January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}(st|nd|rd|th)?
+    - (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)
+    - (today|tomorrow|yesterday|kal|aaj|parso)
+    - (next|this|agle|is)\s+(week|month|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|somwar|mangalwar|budhwar|gurwar|shukrwar|shaniwar|raviwar)
+    - (agle|next)\s+(hafte|mahine|week|month)
+    - (is|this)\s+(hafte|mahine|week|month)
+    - (pichle|last)\s+(hafte|mahine|week|month)
+    - \d{1,2}\s+(tarikh|date)
+    - \d{1,2}[/-]\d{1,2}
+    - (subah|morning|dopahar|afternoon|shaam|evening)
+    - (weekend|chutti|holiday)
+
+- regex: doctor_title
+  examples: |
+    - Dr\.?\s+
+    - Doctor\s+
+    - Prof\.?\s+
+    - Professor\s+
+
+- regex: fee_amount
+  examples: |
+    - ₹\d+
+    - Rs\.?\s?\d+
+    - \$\d+
+    - \d+\s?(rupees|dollars|INR|USD)
+
+- regex: medical_record_number
+  examples: |
+    - MRN\d{4,8}
+    - MR\d{4,8}
+    - \d{6,10}
+
+- regex: department_code
+  examples: |
+    - CARD\d{2}
+    - ORTHO\d{2}
+    - NEURO\d{2}
+    - DERM\d{2}
+    - PEDS\d{2}
+    - GYN\d{2}
+    - ENT\d{2}
+    - URO\d{2}
+    - GASTRO\d{2}
+    - PULM\d{2}
+    - ENDO\d{2}
+    - ONCO\d{2}
+    - RAD\d{2}
+    - ANES\d{2}
+    - SURG\d{2}
+    - EMRG\d{2}
+    - ICU\d{2}
+    - OPD\d{2}

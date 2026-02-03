@@ -1,0 +1,10 @@
+# Minimal requirements that work on Windows without Rust compilation
+fastapi==0.95.2
+uvicorn==0.22.0
+sqlalchemy==1.4.48
+selenium==4.15.2
+webdriver-manager==4.0.1
+apscheduler==3.10.4
+requests==2.31.0
+aiohttp==3.8.5
+python-multipart==0.0.6

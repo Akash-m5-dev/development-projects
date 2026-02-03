@@ -1,0 +1,164 @@
+version: "3.1"
+
+rules:
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- rule: Activate appointment form
+  steps:
+  - intent: book_appointment
+  - action: appointment_form
+  - active_loop: appointment_form
+
+- rule: Submit appointment form
+  condition:
+  - active_loop: appointment_form
+  steps:
+  - action: appointment_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: utter_ask_confirmation
+
+- rule: Confirm appointment booking
+  steps:
+  - action: utter_ask_confirmation
+  - intent: affirm
+  - action: action_book_appointment
+  - action: utter_appointment_booked
+
+- rule: Deny appointment booking
+  steps:
+  - action: utter_ask_confirmation
+  - intent: deny
+  - action: utter_ask_date
+
+- rule: Handle out of scope
+  steps:
+  - intent: out_of_scope
+  - action: utter_out_of_scope
+
+- rule: Handle emergency immediately
+  steps:
+  - intent: emergency_help
+  - action: action_handle_emergency
+  - action: utter_emergency_help
+
+- rule: Ask for doctor name when missing
+  condition:
+  - slot_was_set:
+    - doctor_name: null
+  - slot_was_set:
+    - doctor_specialty: null
+  steps:
+  - intent: book_appointment
+  - action: utter_ask_doctor_name
+
+- rule: Ask for date when missing
+  condition:
+  - slot_was_set:
+    - date: null
+  steps:
+  - intent: book_appointment
+  - action: utter_ask_date
+
+- rule: Ask for time when missing
+  condition:
+  - slot_was_set:
+    - time: null
+  steps:
+  - intent: book_appointment
+  - action: utter_ask_time
+
+- rule: Handle default fallback
+  steps:
+  - intent: nlu_fallback
+  - action: utter_default
+
+- rule: Handle appointment cancellation
+  steps:
+  - intent: cancel_appointment
+  - action: action_cancel_appointment
+
+- rule: Handle appointment rescheduling
+  steps:
+  - intent: reschedule_appointment
+  - action: action_reschedule_appointment
+
+- rule: Check doctor availability
+  steps:
+  - intent: check_doctor_availability
+  - action: action_check_doctor_availability
+
+- rule: Get clinic timings
+  steps:
+  - intent: check_clinic_timings
+  - action: action_get_clinic_timings
+
+- rule: Get appointment details
+  steps:
+  - intent: ask_appointment_details
+  - action: action_get_appointment_details
+
+- rule: Get doctor information
+  steps:
+  - intent: ask_doctor_info
+  - action: action_get_doctor_info
+
+- rule: Provide fees information
+  steps:
+  - intent: ask_fees_payment
+  - action: utter_fees_info
+
+- rule: Provide location information
+  steps:
+  - intent: ask_location_directions
+  - action: utter_location_info
+
+- rule: Handle symptoms and suggest booking
+  steps:
+  - intent: ask_symptoms_advice
+  - action: utter_ask_doctor_name
+
+- rule: Greet user
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Show all doctors
+  steps:
+  - intent: show_doctors
+  - action: action_show_doctors
+
+- rule: Show appointments
+  steps:
+  - intent: show_appointments
+  - action: action_show_appointments
+
+- rule: Show patients
+  steps:
+  - intent: show_patients
+  - action: action_show_patients
+
+- rule: Show clinics
+  steps:
+  - intent: show_clinics
+  - action: action_show_clinics
+
+- rule: Search doctor
+  steps:
+  - intent: search_doctor
+  - action: action_search_doctor
+
+- rule: Get doctor schedule
+  steps:
+  - intent: get_doctor_schedule
+  - action: action_get_doctor_schedule

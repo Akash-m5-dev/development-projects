@@ -1,0 +1,644 @@
+version: "3.1"
+
+nlu:
+- synonym: fever
+  examples: |
+    - bukhar
+    - tez bukhar
+    - high fever
+    - temperature
+
+- synonym: headache
+  examples: |
+    - sir dard
+    - sir mein dard
+    - head pain
+    - migraine
+    - adhkapari
+
+- synonym: stomach pain
+  examples: |
+    - pet dard
+    - pet mein dard
+    - abdominal pain
+    - tummy ache
+
+- synonym: back pain
+  examples: |
+    - kamar dard
+    - peeth dard
+    - lower back pain
+    - spine pain
+
+- synonym: chest pain
+  examples: |
+    - seene mein dard
+    - chest mein pain
+    - heart pain
+    - cardiac pain
+
+- synonym: cough
+  examples: |
+    - khansi
+    - sukhi khansi
+    - wet cough
+    - dry cough
+
+- synonym: cold
+  examples: |
+    - sardi
+    - jukam
+    - runny nose
+    - nasal congestion
+
+- synonym: breathing problem
+  examples: |
+    - saans lene mein problem
+    - saans ki takleef
+    - shortness of breath
+    - difficulty breathing
+
+- synonym: dizziness
+  examples: |
+    - chakkar aana
+    - sir ghumna
+    - vertigo
+    - lightheadedness
+
+- synonym: nausea
+  examples: |
+    - jee machalna
+    - ulti aana
+    - feeling sick
+    - queasiness
+
+- synonym: vomiting
+  examples: |
+    - ulti
+    - throwing up
+    - puking
+
+- synonym: diarrhea
+  examples: |
+    - dast
+    - loose motion
+    - loose stools
+    - watery stools
+
+- synonym: constipation
+  examples: |
+    - kabz
+    - pet saaf nahi hona
+    - hard stools
+    - difficulty passing stools
+
+- synonym: weakness
+  examples: |
+    - kamzori
+    - thakawat
+    - fatigue
+    - tiredness
+
+- synonym: joint pain
+  examples: |
+    - jodon mein dard
+    - arthritis pain
+    - joint ache
+
+- synonym: skin rash
+  examples: |
+    - chamdi par dane
+    - skin problem
+    - skin allergy
+    - rashes
+
+- synonym: itching
+  examples: |
+    - khujli
+    - skin itching
+    - scratching
+
+- synonym: swelling
+  examples: |
+    - sujan
+    - inflammation
+    - puffiness
+
+- synonym: high blood pressure
+  examples: |
+    - high BP
+    - ucch raktchap
+    - hypertension
+    - elevated BP
+
+- synonym: diabetes
+  examples: |
+    - sugar
+    - madhumeh
+    - high sugar
+    - blood sugar
+
+- synonym: insomnia
+  examples: |
+    - neend nahi aana
+    - sleeplessness
+    - sleep problem
+
+- synonym: anxiety
+  examples: |
+    - ghabrahat
+    - nervousness
+    - worry
+    - tension
+
+- synonym: depression
+  examples: |
+    - udasi
+    - sadness
+    - low mood
+
+- synonym: weight loss
+  examples: |
+    - vajan kam hona
+    - losing weight
+    - weight reduction
+
+- synonym: weight gain
+  examples: |
+    - vajan badhna
+    - gaining weight
+    - weight increase
+
+- synonym: loss of appetite
+  examples: |
+    - bhookh nahi lagna
+    - no appetite
+    - not feeling hungry
+
+- synonym: blurred vision
+  examples: |
+    - dhundla dikhna
+    - unclear vision
+    - vision problem
+
+- synonym: hearing loss
+  examples: |
+    - sunai nahi dena
+    - deaf
+    - hearing problem
+
+- synonym: ear pain
+  examples: |
+    - kan mein dard
+    - earache
+    - ear infection
+
+- synonym: toothache
+  examples: |
+    - dant dard
+    - dental pain
+    - tooth pain
+
+- synonym: knee pain
+  examples: |
+    - ghutne mein dard
+    - knee ache
+    - knee problem
+
+- synonym: shoulder pain
+  examples: |
+    - kandhe mein dard
+    - shoulder ache
+    - shoulder problem
+
+- synonym: neck pain
+  examples: |
+    - gardan mein dard
+    - neck ache
+    - cervical pain
+
+- synonym: leg pain
+  examples: |
+    - taang mein dard
+    - leg ache
+    - lower limb pain
+
+- synonym: arm pain
+  examples: |
+    - haath mein dard
+    - arm ache
+    - upper limb pain
+
+- synonym: foot pain
+  examples: |
+    - pair mein dard
+    - foot ache
+    - feet problem
+
+- synonym: chronic pain
+  examples: |
+    - purana dard
+    - long term pain
+    - persistent pain
+
+- synonym: acute pain
+  examples: |
+    - tez dard
+    - sharp pain
+    - severe pain
+
+- synonym: burning sensation
+  examples: |
+    - jalan
+    - burning feeling
+    - heat sensation
+
+- synonym: numbness
+  examples: |
+    - sunpan
+    - loss of sensation
+    - no feeling
+
+- synonym: tingling
+  examples: |
+    - jhunjhuni
+    - pins and needles
+    - prickling
+
+- synonym: stiffness
+  examples: |
+    - akdan
+    - rigidity
+    - tight muscles
+
+- synonym: sprain
+  examples: |
+    - moch
+    - twisted joint
+    - ligament injury
+
+- synonym: fracture
+  examples: |
+    - haddi tutna
+    - broken bone
+    - bone break
+
+- synonym: injury
+  examples: |
+    - chot
+    - trauma
+    - hurt
+
+- synonym: wound
+  examples: |
+    - ghav
+    - cut
+    - laceration
+
+- synonym: burn
+  examples: |
+    - jalna
+    - burn injury
+    - heat burn
+
+- synonym: allergy
+  examples: |
+    - allergi
+    - allergic reaction
+    - hypersensitivity
+
+- synonym: asthma
+  examples: |
+    - dama
+    - breathing disorder
+    - respiratory problem
+
+- synonym: heart palpitations
+  examples: |
+    - dil ki dharakna
+    - rapid heartbeat
+    - heart racing
+
+- synonym: acid reflux
+  examples: |
+    - acidity
+    - khatti dakaar
+    - heartburn
+    - GERD
+
+- synonym: indigestion
+  examples: |
+    - badhazmii
+    - stomach upset
+    - digestive problem
+
+- synonym: bloating
+  examples: |
+    - pet mein gas
+    - gas problem
+    - abdominal distension
+
+- synonym: cramps
+  examples: |
+    - marod
+    - muscle cramps
+    - spasms
+
+- synonym: menstrual problems
+  examples: |
+    - mahavari ki samasya
+    - periods problem
+    - menstrual disorder
+
+- synonym: pregnancy
+  examples: |
+    - garbhavastha
+    - expecting
+    - pregnant
+
+- synonym: infertility
+  examples: |
+    - banjhpan
+    - fertility problem
+    - conception difficulty
+
+- synonym: urinary problems
+  examples: |
+    - peshab ki samasya
+    - urination problem
+    - bladder issue
+
+- synonym: kidney stones
+  examples: |
+    - pathri
+    - renal stones
+    - kidney stone
+
+- synonym: liver problems
+  examples: |
+    - jigar ki samasya
+    - hepatic problem
+    - liver disease
+
+- synonym: thyroid problems
+  examples: |
+    - thyroid ki samasya
+    - thyroid disorder
+    - thyroid disease
+
+- synonym: sleep disorders
+  examples: |
+    - neend ki samasya
+    - sleep problem
+    - sleeping difficulty
+
+- synonym: stress
+  examples: |
+    - tanav
+    - tension
+    - mental stress
+
+- synonym: panic attacks
+  examples: |
+    - ghabrahat ke daure
+    - anxiety attacks
+    - panic disorder
+
+- synonym: mood swings
+  examples: |
+    - mizaj mein badlav
+    - emotional changes
+    - mood changes
+
+# Doctor Specialty Synonyms
+- synonym: cardiologist
+  examples: |
+    - heart specialist
+    - heart doctor
+    - dil ka doctor
+    - cardiac specialist
+    - cardiology doctor
+
+- synonym: orthopedic
+  examples: |
+    - bone doctor
+    - joint specialist
+    - haddi ka doctor
+    - ortho doctor
+    - orthopedist
+
+- synonym: dermatologist
+  examples: |
+    - skin specialist
+    - skin doctor
+    - chamdi ka doctor
+    - dermatology doctor
+
+- synonym: neurologist
+  examples: |
+    - brain specialist
+    - nerve doctor
+    - dimag ka doctor
+    - neuro doctor
+    - neurology doctor
+
+- synonym: gynecologist
+  examples: |
+    - lady doctor
+    - mahila doctor
+    - gyno doctor
+    - women's health doctor
+    - gynecology doctor
+
+- synonym: pediatrician
+  examples: |
+    - child specialist
+    - kids doctor
+    - bacho ka doctor
+    - child doctor
+    - pediatrics doctor
+
+- synonym: psychiatrist
+  examples: |
+    - mental health doctor
+    - mind doctor
+    - dimagi doctor
+    - psychiatry doctor
+
+- synonym: ophthalmologist
+  examples: |
+    - eye specialist
+    - eye doctor
+    - ankh ka doctor
+    - ophthalmology doctor
+
+- synonym: ENT specialist
+  examples: |
+    - ear nose throat doctor
+    - kan nak gala doctor
+    - ENT doctor
+    - otolaryngologist
+
+- synonym: urologist
+  examples: |
+    - kidney specialist
+    - kidney doctor
+    - gurda doctor
+    - urology doctor
+
+- synonym: gastroenterologist
+  examples: |
+    - stomach specialist
+    - pet ka doctor
+    - gastro doctor
+    - digestive system doctor
+    - gastroenterology doctor
+
+- synonym: pulmonologist
+  examples: |
+    - lung specialist
+    - chest specialist
+    - saans ka doctor
+    - chest doctor
+    - pulmonology doctor
+
+- synonym: endocrinologist
+  examples: |
+    - diabetes specialist
+    - hormone doctor
+    - sugar ka doctor
+    - diabetes doctor
+    - endocrinology doctor
+
+- synonym: oncologist
+  examples: |
+    - cancer specialist
+    - cancer doctor
+    - oncology doctor
+
+- synonym: general physician
+  examples: |
+    - general doctor
+    - family doctor
+    - GP
+    - medicine doctor
+    - physician
+    - general practitioner
+
+- synonym: dentist
+  examples: |
+    - dental doctor
+    - teeth doctor
+    - dant ka doctor
+    - dental specialist
+
+# Time Synonyms
+- synonym: morning
+  examples: |
+    - subah
+    - savere
+    - early morning
+    - AM
+
+- synonym: afternoon
+  examples: |
+    - dopahar
+    - lunch time
+    - PM
+
+- synonym: evening
+  examples: |
+    - shaam
+    - late afternoon
+
+- synonym: night
+  examples: |
+    - raat
+    - late night
+
+# Date Synonyms
+- synonym: today
+  examples: |
+    - aaj
+    - same day
+
+- synonym: tomorrow
+  examples: |
+    - kal
+    - next day
+
+- synonym: yesterday
+  examples: |
+    - kal
+    - previous day
+
+- synonym: next week
+  examples: |
+    - agle hafte
+    - coming week
+
+- synonym: this week
+  examples: |
+    - is hafte
+    - current week
+
+- synonym: last week
+  examples: |
+    - pichle hafte
+    - previous week
+
+- synonym: next month
+  examples: |
+    - agle mahine
+    - coming month
+
+- synonym: this month
+  examples: |
+    - is mahine
+    - current month
+
+# Appointment Type Synonyms
+- synonym: consultation
+  examples: |
+    - checkup
+    - check-up
+    - visit
+    - appointment
+    - milna
+
+- synonym: follow-up
+  examples: |
+    - follow up
+    - second visit
+    - dubara milna
+
+- synonym: emergency
+  examples: |
+    - urgent
+    - immediate
+    - turant
+    - jaldi
+
+- synonym: routine checkup
+  examples: |
+    - regular checkup
+    - health checkup
+    - general checkup
+    - aam checkup
+
+# Urgency Level Synonyms
+- synonym: urgent
+  examples: |
+    - emergency
+    - immediate
+    - turant
+    - jaldi
+    - ASAP
+    - critical
+
+- synonym: normal
+  examples: |
+    - regular
+    - routine
+    - aam
+    - normal priority
